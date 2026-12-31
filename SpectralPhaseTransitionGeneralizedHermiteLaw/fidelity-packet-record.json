@@ -1,0 +1,825 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "ccf8d82654cf7f4230efba125b1d09ce81f608f6d3952f74b023d5e28b596667",
+    "lake-manifest.json": "2e057ba3c45a062cfc79a46b79793ab8b0b27d9948b33e8975581e380b5d0003",
+    "lakefile.toml": "b41b9c48860de0fb6c459dd6cbb30867b5f05e8f265cea9c37e04b019f10eedc",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "f0ca94400aaae4252ecffc86eef99cc91309cd2ae265e1a39553c7dc464a2202",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.IsUnitDensity",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.admissible",
+        "details": [
+          "Polynomial.natDegree"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.beyond_singular_mass",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.beyond_singular_mass",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.branchValue",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Complex",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.circleForm",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.circleForm",
+        "details": [
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.clmOf",
+        "details": [
+          "Exists.choose"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.covMatrix",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.criticalWeight",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.criticalWeight",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.densitySq",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.dimConst",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.essRadius",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.explicit_law_beyond_singular_mass",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.explicit_law_beyond_singular_mass",
+        "details": [
+          "ENNReal.toReal",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.fixed_weight_price",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.fixed_weight_price",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.forest_operator_setup",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.forest_optimal_depth_mixing_variance_synthesis",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.forest_optimal_depth_mixing_variance_synthesis",
+        "details": [
+          "ENNReal.toReal",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.forest_optimal_depth_mixing_variance_synthesis",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gapConst",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gapSeed",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gapSeed",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_fixed_weights",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_fixed_weights",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_mixing_gain",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_optimal_polynomial_limit",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_optimal_polynomial_limit",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_stationary_density",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_variance_law",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_variance_law",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite_characterization",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite_characterization",
+        "details": [
+          "MeasureTheory.integral",
+          "Polynomial.natDegree"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor",
+        "details": [
+          "MeasureTheory.integral",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.hsInner",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.hsInner",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.hsNormSq",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.laguerre",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.laguerre",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.leadValue",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.legendrePoly",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.limitCoeff",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.limitCoeff",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.limitCoeff",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.meanLog",
+        "details": [
+          "MeasureTheory.integral",
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.mirrorLaw",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at ENNReal"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_legendre",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_legendre",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_legendre",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_saturation",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_saturation",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_variance_law",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.realChoose",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.rootFactor",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.scatterTerm",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real",
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.scatterTerm",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.shiftComb",
+        "details": [
+          "Polynomial.natDegree"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.shift_is_pure",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.spectral_radius_identity",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.statDensity",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.stationaryLaw",
+        "details": [
+          "Exists.choose"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.stripOp",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.stripValue",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real",
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.stripValue",
+        "details": [
+          "Real.log",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.superForm",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_collapse",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_collapse",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_iff",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_iff",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_scattering",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real",
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_scattering",
+        "details": [
+          "ENNReal.toReal",
+          "Real.sqrt",
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_variance_law",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_variance_law",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.tiltedLaw",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.tiltedLaw",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real",
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup",
+        "details": [
+          "MeasureTheory.integral",
+          "Real.log",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.transferOp",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.transfer_operator_setup",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.varLog",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.white_noise_variance",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.white_noise_variance",
+        "details": [
+          "MeasureTheory.integral",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.woldProfile",
+        "details": [
+          "tsum"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.woldSum",
+        "details": [
+          "tsum"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.beyond_singular_mass": "∃ (a : ℝ) (_ : 0 < a) (_ : a ≤ 1 / 3), True",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.explicit_law_beyond_singular_mass": "True",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.fixed_weight_price": "∃ (k : ℕ), True",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.forest_operator_setup": "∃ (d : ℕ) (_ : NeZero d) (ν : MeasureTheory.Measure ℝ) (_ : MeasureTheory.IsProbabilityMeasure ν) (_ : ν (Set.Ioo 0 1) = 1), True",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.forest_optimal_depth_mixing_variance_synthesis": "∃ (d : ℕ) (k : ℕ) (_ : NeZero d) (ν : MeasureTheory.Measure ℝ) (_ : MeasureTheory.IsProbabilityMeasure ν) (_ : ν (Set.Ioo 0 1) = 1) (H : Polynomial ℝ) (_ : Polynomial.eval 1 H = 1), True",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_fixed_weights": "∃ (d : ℕ) (_ : NeZero d) (ν : MeasureTheory.Measure ℝ) (_ : MeasureTheory.IsProbabilityMeasure ν) (_ : ν (Set.Ioo 0 1) = 1) (_ : 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.acMass ν) (_ : SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν < ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν)) (k : ℕ) (m : ℕ) (H : Polynomial ℝ) (_ : Polynomial.eval 1 H = 1) (_ : Polynomial.rootMultiplicity (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H = m), True",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_mixing_gain": "∃ (d : ℕ) (_ : NeZero d) (ν : MeasureTheory.Measure ℝ) (_ : MeasureTheory.IsProbabilityMeasure ν) (_ : ν (Set.Ioo 0 1) = 1) (_ : 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.acMass ν) (_ : SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν < ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν)) (k : ℕ) (m : ℕ) (H : Polynomial ℝ) (_ : Polynomial.eval 1 H = 1) (_ : Polynomial.rootMultiplicity (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H = m), True",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_optimal_polynomial_limit": "∃ (d : ℕ) (inst : NeZero d) (ν : MeasureTheory.Measure ℝ) (inst_1 : MeasureTheory.IsProbabilityMeasure ν) (_ : ν (Set.Ioo 0 1) = 1) (_ : 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.acMass ν) (_ : SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν < ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν)) (k : ℕ) (m : ℕ) (H : Polynomial ℝ) (_ : Polynomial.eval 1 H = 1) (_ : Polynomial.rootMultiplicity (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H = m) (q : ℕ → Polynomial ℝ) (_ : ∀ (D : ℕ), SpectralPhaseTransitionGeneralizedHermiteLaw.IsMixMinimizer (SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar d ν D) H k (q D)), True",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_stationary_density": "∃ (ν : MeasureTheory.Measure ℝ) (_ : MeasureTheory.IsProbabilityMeasure ν) (_ : ν (Set.Ioo 0 1) = 1) (_ : 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.acMass ν) (_ : SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν < ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν)), True",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_variance_law": "∃ (d : ℕ) (_ : NeZero d) (ν : MeasureTheory.Measure ℝ) (_ : MeasureTheory.IsProbabilityMeasure ν) (_ : ν (Set.Ioo 0 1) = 1) (_ : 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.acMass ν) (_ : SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν < ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν)) (k : ℕ) (m : ℕ) (H : Polynomial ℝ) (_ : Polynomial.eval 1 H = 1) (_ : Polynomial.rootMultiplicity (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H = m), True",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite_characterization": "∃ (k : ℕ) (m : ℕ), True",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.optimal_mixture_unique": "∃ (d : ℕ) (_ : NeZero d) (ν : MeasureTheory.Measure ℝ) (_ : MeasureTheory.IsProbabilityMeasure ν) (_ : ν (Set.Ioo 0 1) = 1) (D : ℕ) (k : ℕ) (H : Polynomial ℝ) (_ : Polynomial.eval 1 H = 1), True",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_legendre": "∃ (d : ℕ) (_ : NeZero d) (a : ℝ) (_ : a ∈ Set.Ioo 0 1), True",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_saturation": "∃ (d : ℕ) (_ : NeZero d) (a : ℝ) (_ : a ∈ Set.Ioo 0 1), True",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_variance_law": "∃ (d : ℕ) (_ : NeZero d) (a : ℝ) (_ : a ∈ Set.Ioo 0 1), True",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.shift_is_pure": "∃ (a : ℝ) (_ : a ∈ Set.Ioo 0 1) (_ : a ≠ 1 / 2), True",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.spectral_radius_identity": "∃ (ν : MeasureTheory.Measure ℝ) (_ : MeasureTheory.IsProbabilityMeasure ν) (_ : ν (Set.Ioo 0 1) = 1), True",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_collapse": "∃ (d : ℕ) (_ : NeZero d) (a : ℝ) (ε : ℝ) (g : ℝ → ℝ) (p : ENNReal) (ν : MeasureTheory.Measure ℝ) (_ : MeasureTheory.IsProbabilityMeasure ν) (_ : a ∈ Set.Ioo 0 1) (_ : ε ∈ Set.Ioo 0 1) (_ : SpectralPhaseTransitionGeneralizedHermiteLaw.IsUnitDensity g) (_ : 1 < p) (_ : MeasureTheory.MemLp g p SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure) (_ : ν = SpectralPhaseTransitionGeneralizedHermiteLaw.mixLaw ε (MeasureTheory.Measure.dirac a) g) (_ : SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν < √2 * ε) (k : ℕ) (H : Polynomial ℝ) (_ : Polynomial.eval 1 H = 1), True",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_iff": "∃ (a : ℝ) (ε : ℝ) (g : ℝ → ℝ) (_ : a ∈ Set.Ioo 0 1) (_ : ε ∈ Set.Ioo 0 1) (_ : SpectralPhaseTransitionGeneralizedHermiteLaw.IsUnitDensity g), True",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_scattering": "∃ (a : ℝ) (ε : ℝ) (g : ℝ → ℝ) (p : ENNReal) (ν : MeasureTheory.Measure ℝ) (_ : MeasureTheory.IsProbabilityMeasure ν) (_ : a ∈ Set.Ioo 0 1) (_ : ε ∈ Set.Ioo 0 1) (_ : SpectralPhaseTransitionGeneralizedHermiteLaw.IsUnitDensity g) (_ : 1 < p) (_ : MeasureTheory.MemLp g p SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure) (_ : ν = SpectralPhaseTransitionGeneralizedHermiteLaw.mixLaw ε (MeasureTheory.Measure.dirac a) g) (_ : SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν < √2 * ε), True",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_variance_law": "∃ (d : ℕ) (_ : NeZero d) (a : ℝ) (ε : ℝ) (g : ℝ → ℝ) (p : ENNReal) (ν : MeasureTheory.Measure ℝ) (_ : MeasureTheory.IsProbabilityMeasure ν) (_ : a ∈ Set.Ioo 0 1) (_ : ε ∈ Set.Ioo 0 1) (_ : SpectralPhaseTransitionGeneralizedHermiteLaw.IsUnitDensity g) (_ : 1 < p) (_ : MeasureTheory.MemLp g p SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure) (_ : ν = SpectralPhaseTransitionGeneralizedHermiteLaw.mixLaw ε (MeasureTheory.Measure.dirac a) g) (_ : SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν < √2 * ε) (P : Polynomial ℝ), True",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup": "∃ (ν : MeasureTheory.Measure ℝ) (_ : MeasureTheory.IsProbabilityMeasure ν) (_ : ν (Set.Ioo 0 1) = 1), True",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.transfer_operator_setup": "∃ (m : MeasureTheory.Measure ℝ) (_ : MeasureTheory.IsFiniteMeasure m) (_ : m (Set.Ioo 0 1)ᶜ = 0), True",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.white_noise_variance": "∃ (d : ℕ) (_ : NeZero d) (ν : MeasureTheory.Measure ℝ) (_ : MeasureTheory.IsProbabilityMeasure ν) (_ : ν (Set.Ioo 0 1) = 1) (D : ℕ) (P : Polynomial ℝ), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.beyond_singular_mass": "dd88ef41a8074ff2d2a1cd902e134a4d32553caf6201f3496f4c2b887fa34c1f",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.explicit_law_beyond_singular_mass": "5b1e9ea446b25c43f4aa1117fc8f7970f49fe2756bfcc02759f5f7473a4abd14",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.fixed_weight_price": "75e8170ea1534140666114643f8789913d536f4d22e7e5f443be8162bd3c6007",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.forest_operator_setup": "ee726ab447bdbaefd30af941dc5dd602e7de685c9a7ed59b939278d20c32f15a",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.forest_optimal_depth_mixing_variance_synthesis": "a765b57fcdb41315b735ff84dc7cafd620ae246c361f090937e75df05976eb02",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_fixed_weights": "d67a09edc25e7af746e3c3350630ed5ffc382652f4238cd8d9afb6f1c00f908c",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_mixing_gain": "8ceddfcd8d6e05be5d6c2c50850365d4abfa48cc97cd888c676f7f3ed62fa118",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_optimal_polynomial_limit": "6af8fd3322fa636d8a24914bf2db91366c8b71dab9aad1f493ceb8af410ba854",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_stationary_density": "f2c00751e3a40b0e6b44403acc7c46dfb0b992fc1b6af001528074cdd024358e",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_variance_law": "11f999f51e97927ca5991b2a9e644d672be060746a7c32fa70ebf81c07bee53d",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite_characterization": "17a5994c3261e6864343e2a7b16e2b96e79867f33ee6276022aa6887862fb513",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.optimal_mixture_unique": "66591f8b210903f0b70ea29c7ca6a38d0cd9617bb4767b87d161e823008fdbe9",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_legendre": "0ef3f49ce9710154c0f77f07e8bd2d9f4b3e05607a9642bb0c9b41055d3e8e0a",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_saturation": "0266d1feac3fe14fdedb9966ca260dd11d654ea4dbef6b455bbd3362f84ef420",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_variance_law": "26933a3309ad3532fd1792bfabe87f5f3b91d86302ad4a9b9f27c9e3d77f8d24",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.shift_is_pure": "38927a5213df12ee917580f31120803d54a59d2011df2592e779f2f154a8f82f",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.spectral_radius_identity": "3a583ba3176c7a3964013fbe969de4b412044f9929b1f7486e5c2b60022ae74e",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_collapse": "0def006ca194c7127a575b6cd42adc1b0f0721aefce5ba1e1be6cdb00ea17079",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_iff": "642bfaada63915dab2b592c432dcd3e9395387ae575e669ff3275f9e93ae3acd",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_scattering": "86d183cd9af2b92822169d49f5a48194e05ee173d000e545c6171141e40131aa",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_variance_law": "c80ce45bf1a5715492da665c9102490dd4cd2f3c701f3fd7805f320d60f5e043",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup": "58f1a9d6212e72cda0105686fae7a90bcaddde3fbf7e33dd1916f757fb94127e",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.transfer_operator_setup": "0f0cc28193b5d8dd5acecf6d01c3f2f8773c0f3e5414cc693fd1577c8d1a72f5",
+      "SpectralPhaseTransitionGeneralizedHermiteLaw.white_noise_variance": "d66ac5e6ca18466dd205adc2ae423ff159717a7bd8467f1f4b5eaed48fe42123"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "SpectralPhaseTransitionGeneralizedHermiteLaw"
+}

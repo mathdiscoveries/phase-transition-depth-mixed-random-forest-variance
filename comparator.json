@@ -1,0 +1,36 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SpectralPhaseTransitionGeneralizedHermiteLaw.forest_operator_setup",
+    "SpectralPhaseTransitionGeneralizedHermiteLaw.white_noise_variance",
+    "SpectralPhaseTransitionGeneralizedHermiteLaw.transfer_operator_setup",
+    "SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup",
+    "SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite_characterization",
+    "SpectralPhaseTransitionGeneralizedHermiteLaw.optimal_mixture_unique",
+    "SpectralPhaseTransitionGeneralizedHermiteLaw.spectral_radius_identity",
+    "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_stationary_density",
+    "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_variance_law",
+    "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_optimal_polynomial_limit",
+    "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_fixed_weights",
+    "SpectralPhaseTransitionGeneralizedHermiteLaw.fixed_weight_price",
+    "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_mixing_gain",
+    "SpectralPhaseTransitionGeneralizedHermiteLaw.beyond_singular_mass",
+    "SpectralPhaseTransitionGeneralizedHermiteLaw.explicit_law_beyond_singular_mass",
+    "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_iff",
+    "SpectralPhaseTransitionGeneralizedHermiteLaw.shift_is_pure",
+    "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_scattering",
+    "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_variance_law",
+    "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_collapse",
+    "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_variance_law",
+    "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_legendre",
+    "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_saturation",
+    "SpectralPhaseTransitionGeneralizedHermiteLaw.forest_optimal_depth_mixing_variance_synthesis"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

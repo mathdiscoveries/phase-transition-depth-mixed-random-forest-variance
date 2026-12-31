@@ -1,0 +1,297 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Phase Transition in Depth-Mixed Random-Forest Variance"
+  description: "For Borel probability split laws on the open unit interval, we prove a spectral radius identity for the transfer operator and a shared Gaussian noise variance formula for signed mixtures of random partition forests. Each tree node draws a uniform coordinate and an independent relative cut from the split law, independently of all other nodes. Fix a positive dimension d, a natural degree bound and a real depth polynomial normalized at one. Under positive absolutely continuous mass and singular spectral radius below the growth factor, we prove the generalized Hermite variance equivalent for arbitrary root multiplicity at that factor. Mirrored atoms give an example beyond the singular mass bound. For a single interior atom of mass 0 < ε < 1, with remaining probability density in Lᵖ for some p > 1 and growth factor below √2 ε, the optimal variance ratio relative to the fixed polynomial alone has a positive limit. For a deterministic interior cut and fixed polynomial one, the limiting gain saturates from degree d − 1. Companion paper at https://mathdiscoveries.org/results/phase-transition-depth-mixed-random-forest-variance"
+  authors: ["Tyler B. Hughes"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Tyler B. Hughes"]
+
+classification:
+  arxiv: ["math.PR", "stat.ML"]
+  msc2020: ["62G08", "47A10"]
+
+sources:
+  - title: "Phase Transition in Depth-Mixed Random-Forest Variance"
+    authors: ["Tyler B. Hughes"]
+    id: "https://doi.org/10.5281/zenodo.25818194"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25818194"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion paper covering all 24 theorem groups. Companion page: https://mathdiscoveries.org/results/phase-transition-depth-mixed-random-forest-variance."
+  - title: "Asymptotic Normality of Infinite Centered Random Forests – Application to Imbalanced Classification"
+    authors: ["Moria Mayala", "Erwan Scornet", "Charles Tillier", "Olivier Wintenberger"]
+    id: "https://arxiv.org/abs/2506.08548"
+    type: paper
+    location: "Theorem 2.4 and equation (85)"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Theorem `pure_atom_legendre` extends the single-depth midpoint growth rate to every fixed interior cut by an independent overlap calculation. The theorem concerns the squared Hilbert–Schmidt norm of the expected projection. It does not formalize the classification central limit theorem or assume the prefactor in equation (85)."
+  - title: "On distributional properties of perpetuities"
+    authors:
+      - "Gerold Alsmeyer"
+      - "Alex Iksanov"
+      - "Uwe Roesler"
+    id: "arXiv:0803.3716"
+    type: paper
+    location: "https://arxiv.org/abs/0803.3716"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Perpetuities provide context for the tilted stationary equation."
+  - title: "The absolute continuity of the invariant measure of random iterated function systems with overlaps"
+    authors:
+      - "Balazs Barany"
+      - "Tomas Persson"
+    id: "arXiv:0903.2166"
+    type: paper
+    location: "https://arxiv.org/abs/0903.2166"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Discusses absolute continuity for random iterated maps with overlaps."
+  - title: "Random iterated function systems with smooth invariant densities"
+    authors:
+      - "Tomas Persson"
+    id: "arXiv:0903.2905"
+    type: paper
+    location: "https://arxiv.org/abs/0903.2905"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Studies smoothness of invariant densities in random iterated systems."
+  - title: "Risk bounds for purely uniformly random forests"
+    authors:
+      - "Robin Genuer"
+    id: "arXiv:1006.2980"
+    type: paper
+    location: "https://arxiv.org/abs/1006.2980"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Studies risk for uniform random splits."
+  - title: "Analysis of purely random forests bias"
+    authors:
+      - "Sylvain Arlot"
+      - "Robin Genuer"
+    id: "arXiv:1407.3939"
+    type: paper
+    location: "https://arxiv.org/abs/1407.3939"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Studies bias in purely random forests."
+  - title: "Random forests and kernel methods"
+    authors:
+      - "Erwan Scornet"
+    id: "arXiv:1502.03836"
+    type: paper
+    location: "https://arxiv.org/abs/1502.03836"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Describes connections between forests and kernel estimators."
+  - title: "On beta distributed limits of iterated linear random functions"
+    authors:
+      - "Shaun McKinlay"
+    id: "arXiv:1508.00600"
+    type: paper
+    location: "https://arxiv.org/abs/1508.00600"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Studies stationary limits for random affine maps."
+  - title: "Boosting Random Forests to Reduce Bias; One-Step Boosted Forest and its Variance Estimate"
+    authors:
+      - "Indrayudh Ghosal"
+      - "Giles Hooker"
+    id: "arXiv:1803.08000"
+    type: paper
+    location: "https://arxiv.org/abs/1803.08000"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Uses boosting for bias reduction in forests."
+  - title: "Sharp Analysis of a Simple Model for Random Forests"
+    authors:
+      - "Jason M. Klusowski"
+    id: "arXiv:1805.02587"
+    type: paper
+    location: "https://arxiv.org/abs/1805.02587"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Studies the statistical performance of a simple random forest model."
+  - title: "Optimal Weighted Random Forests"
+    authors:
+      - "Xinyu Chen"
+      - "Dalei Yu"
+      - "Xinyu Zhang"
+    id: "arXiv:2305.10042"
+    type: paper
+    location: "https://arxiv.org/abs/2305.10042"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Studies optimization of forest weights."
+  - title: "Inference with Mondrian Random Forests"
+    authors:
+      - "Matias D. Cattaneo"
+      - "Jason M. Klusowski"
+      - "William G. Underwood"
+    id: "arXiv:2310.09702"
+    type: paper
+    location: "https://arxiv.org/abs/2310.09702"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Equation (8) combines different Mondrian lifetimes for bias reduction."
+  - title: "Asymptotic confidence bands for centered purely random forests"
+    authors:
+      - "Natalie Neumeyer"
+      - "Jan Rabe"
+      - "Mathias Trabs"
+    id: "arXiv:2511.13199"
+    type: paper
+    location: "https://arxiv.org/abs/2511.13199"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Studies confidence bands in the centered split model."
+  - title: "Random Forests as Statistical Procedures: Design, Variance, and Dependence"
+    authors:
+      - "Nathaniel S. O'Connell"
+    id: "arXiv:2602.13104"
+    type: paper
+    location: "https://arxiv.org/abs/2602.13104"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Discusses variance and dependence in forests."
+  - title: "Variance reduction in purely random forests"
+    authors:
+      - "Robin Genuer"
+    id: "doi:10.1080/10485252.2012.677843"
+    type: paper
+    location: "https://doi.org/10.1080/10485252.2012.677843"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Studies variance reduction for purely random forests. Only the abstract was consulted."
+  - title: "Absolute continuity of self-similar measures, their projections and convolutions"
+    authors:
+      - "Pablo Shmerkin"
+      - "Boris Solomyak"
+    id: "arXiv:1406.0204"
+    type: paper
+    location: "https://arxiv.org/abs/1406.0204"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Also published as doi:10.1090/tran6696. Background on absolute continuity of self-similar measures."
+  - title: "Extrapolated Random Tree for Regression"
+    authors:
+      - "Yuchao Cai"
+      - "Yuheng Ma"
+      - "Yiwei Dong"
+      - "Hanfang Yang"
+    id: "https://proceedings.mlr.press/v202/cai23d.html"
+    type: paper
+    location: "https://proceedings.mlr.press/v202/cai23d.html"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on extrapolating random tree estimates across homothetic ratios. Only the abstract was consulted."
+  - title: "Asymptotics for Christoffel Functions with Varying Weights"
+    authors:
+      - "Vilmos Totik"
+    id: "doi:10.1006/aama.2000.0698"
+    type: paper
+    location: "https://zbmath.org/0970.42016"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on varying-weight Christoffel function asymptotics (Zbl 0970.42016). Only the zbMATH review was consulted."
+
+lean:
+  version: "leanprover/lean4:v4.35.0"
+  mathlib_version: "v4.35.0"
+  target: "SpectralPhaseTransitionGeneralizedHermiteLaw"
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_file: "SpectralPhaseTransitionGeneralizedHermiteLaw/Verify.lean"
+  sanity_file: "SpectralPhaseTransitionGeneralizedHermiteLaw/Sanity.lean"
+
+alignment:
+  namespace: "SpectralPhaseTransitionGeneralizedHermiteLaw"
+  theorems:
+    - name: "forest_operator_setup"
+      informal: "Expected projections and norm bound"
+    - name: "white_noise_variance"
+      informal: "Shared Gaussian noise"
+    - name: "transfer_operator_setup"
+      informal: "Transfer operators"
+    - name: "tilted_law_setup"
+      informal: "Tilted moments and stationary law"
+    - name: "genHermite_characterization"
+      informal: "Monic orthogonal polynomials"
+    - name: "optimal_mixture_unique"
+      informal: "Finite-depth optimum"
+    - name: "spectral_radius_identity"
+      informal: "Spectral bounds for every split law"
+    - name: "gap_stationary_density"
+      informal: "Stationary density"
+    - name: "gap_variance_law"
+      informal: "Generalized Hermite law"
+    - name: "gap_optimal_polynomial_limit"
+      informal: "Scaling limit of the optimizer"
+    - name: "gap_fixed_weights"
+      informal: "Fixed weights and their limiting cost"
+    - name: "fixed_weight_price"
+      informal: "Exact penalty and monotonicity"
+    - name: "gap_mixing_gain"
+      informal: "Two baselines in the gap phase"
+    - name: "beyond_singular_mass"
+      informal: "Mirrored atoms"
+    - name: "explicit_law_beyond_singular_mass"
+      informal: "Explicit violation of the mass bound"
+    - name: "supercritical_iff"
+      informal: "Threshold equivalence"
+    - name: "shift_is_pure"
+      informal: "Wandering subspace and purity"
+    - name: "supercritical_scattering"
+      informal: "Scattering and the one-dimensional constant"
+    - name: "supercritical_variance_law"
+      informal: "Supercritical polynomial variance"
+    - name: "supercritical_collapse"
+      informal: "Collapse of polynomial improvement"
+    - name: "pure_atom_variance_law"
+      informal: "Cut independence and the circle integral"
+    - name: "pure_atom_legendre"
+      informal: "Legendre constant"
+    - name: "pure_atom_saturation"
+      informal: "Saturation for $H=1$"
+    - name: "forest_optimal_depth_mixing_variance_synthesis"
+      informal: "Spectral phase transition"
+
+verification:
+  status: "verified"
+  compared_theorems: 24
+  exact_claims: 24
+  total_claims: 24
+  sorry_count: 0
+  native_decide_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  human_refereed: false
+  disclosure: "Generated by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "24 of 24 specified groups proved in the library."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "Lake builds and Lean source inspection."
+      prompting_notes: "The mathematical specifications are in Challenge.lean."
+  spend_usd: "not tracked"
+  notes: "The human author operates the workflow and oversees release decisions. AI systems handled mathematical discovery, proof drafting and Lean 4 formalization. The full model identities for the discovery stage are not recorded here. The Lean 4 kernel checks the implementation library during lake build. Verify.lean reports the axioms for the declarations it lists. The comparator configuration pairs the Challenge.lean specifications with the proofs imported by Solution.lean."
+
+fidelity:
+  divergences: "All 24 statements are proved at their specified strength. The proof correspondence records alternative arguments for intermediate steps."
+
+review:
+  status: unchecked
+  reviewers: []

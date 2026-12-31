@@ -1,0 +1,1566 @@
+{
+  "schema_version": 2,
+  "target": "SpectralPhaseTransitionGeneralizedHermiteLaw",
+  "discipline": "stat-ml",
+  "sources_sha256": "0a416191dff10aacb8e6275e52ccc5f3c82cb501a65c92564d530e00d0d8e14f",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "scope": {
+    "axiom_reports": 1078,
+    "compared_theorems": 24,
+    "supporting": 1054,
+    "note": "SpectralPhaseTransitionGeneralizedHermiteLaw/Verify.lean runs #print axioms on 1,078 declarations: the 24 library theorems that prove the statements compared in Challenge.lean and 1,054 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit. Helper declarations without a query of their own exist, and their axioms are seen only through the queried declarations that depend on them. compared_theorems counts the theorems of Challenge.lean compared with the claims, and supporting counts the other queries."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "is_main": false,
+      "informal_statement": "Expected projections and norm bound",
+      "lean_theorem": "SpectralPhaseTransitionGeneralizedHermiteLaw.forest_operator_setup",
+      "lean_statement_sha256": "ee726ab447bdbaefd30af941dc5dd602e7de685c9a7ed59b939278d20c32f15a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.forest_operator_setup_nonvacuous",
+      "justification": "The Lean statement gives the value of `SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp` at every h as the mean of the leaf projections and says that the integrand is integrable, so the default value of `SpectralPhaseTransitionGeneralizedHermiteLaw.clmOf` does not occur. It states the depth-0 operator as the mean over the cube, the bound 2^D for the squared Hilbert–Schmidt norm, and finiteness for every shift combination. That each operator is an integral operator with a square-integrable kernel is part of `SpectralPhaseTransitionGeneralizedHermiteLaw.white_noise_variance`."
+    },
+    {
+      "id": "C2",
+      "is_main": false,
+      "informal_statement": "Shared Gaussian noise",
+      "lean_theorem": "SpectralPhaseTransitionGeneralizedHermiteLaw.white_noise_variance",
+      "lean_statement_sha256": "d66ac5e6ca18466dd205adc2ae423ff159717a7bd8467f1f4b5eaed48fe42123",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.white_noise_variance_nonvacuous",
+      "justification": "One square-integrable kernel K is chosen before the noise and represents `SpectralPhaseTransitionGeneralizedHermiteLaw.shiftComb`. For every white noise in the sense of `SpectralPhaseTransitionGeneralizedHermiteLaw.IsWhiteNoise`, every signal, every n > 0 and every σ ≥ 0, the variance integrated over the cube is σ²/n times `SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar`. All rows use the same noise. `SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.isWhiteNoise_exists` shows that such a noise exists."
+    },
+    {
+      "id": "C3",
+      "is_main": false,
+      "informal_statement": "Transfer operators",
+      "lean_theorem": "SpectralPhaseTransitionGeneralizedHermiteLaw.transfer_operator_setup",
+      "lean_statement_sha256": "0f0cc28193b5d8dd5acecf6d01c3f2f8773c0f3e5414cc693fd1577c8d1a72f5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.transfer_operator_setup_nonvacuous",
+      "justification": "For every finite measure concentrated on (0,1) and every real t, both branch integrals converge absolutely almost everywhere and represent the bounded operators `SpectralPhaseTransitionGeneralizedHermiteLaw.transferOp` and `SpectralPhaseTransitionGeneralizedHermiteLaw.stripOp`. The operator U_v is the case of a point mass, and U is the case m = ν."
+    },
+    {
+      "id": "C4",
+      "is_main": false,
+      "informal_statement": "Tilted moments and stationary law",
+      "lean_theorem": "SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup",
+      "lean_statement_sha256": "58f1a9d6212e72cda0105686fae7a90bcaddde3fbf7e33dd1916f757fb94127e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.tilted_law_setup_nonvacuous",
+      "justification": "The Lean statement has 1 < A ≤ √2, the tilted expectation of every bounded Borel function, a positive mean, a finite second moment, and existence and uniqueness of the stationary law. For ν ≠ δ_{1/2} it adds v > 0, the determinant formula in every dimension d ≥ 1 with its sign, and C > 0."
+    },
+    {
+      "id": "C5",
+      "is_main": false,
+      "informal_statement": "Monic orthogonal polynomials",
+      "lean_theorem": "SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite_characterization",
+      "lean_statement_sha256": "17a5994c3261e6864343e2a7b16e2b96e79867f33ee6276022aa6887862fb513",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "`SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst` is the stated constant and `SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite` is the stated Laguerre form. The theorem proves that this polynomial is monic of degree k, is orthogonal to all polynomials of smaller degree for the stated weight, and is the only such polynomial. It also proves γ_{k,0} = k!."
+    },
+    {
+      "id": "C6",
+      "is_main": false,
+      "informal_statement": "Finite-depth optimum",
+      "lean_theorem": "SpectralPhaseTransitionGeneralizedHermiteLaw.optimal_mixture_unique",
+      "lean_statement_sha256": "66591f8b210903f0b70ea29c7ca6a38d0cd9617bb4767b87d161e823008fdbe9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.optimal_mixture_unique_nonvacuous",
+      "justification": "For every split law, every D and k and every H with H(1) = 1, `SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar` is positive and is attained by exactly one admissible polynomial. The infimum in `SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin` is therefore a minimum. The coefficients are real and may be negative."
+    },
+    {
+      "id": "C7",
+      "is_main": true,
+      "informal_statement": "Spectral bounds for every split law",
+      "lean_theorem": "SpectralPhaseTransitionGeneralizedHermiteLaw.spectral_radius_identity",
+      "lean_statement_sha256": "3a583ba3176c7a3964013fbe969de4b412044f9929b1f7486e5c2b60022ae74e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.spectral_radius_identity_nonvacuous",
+      "justification": "All four assertions are present: the radius identity at t = 0, the bound for the essential radius and the bound for the spectral radius at every real t, and the upper limit in every dimension d ≥ 1. No condition on the singular part is imposed."
+    },
+    {
+      "id": "C8",
+      "is_main": false,
+      "informal_statement": "Stationary density",
+      "lean_theorem": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_stationary_density",
+      "lean_statement_sha256": "f2c00751e3a40b0e6b44403acc7c46dfb0b992fc1b6af001528074cdd024358e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.gap_stationary_density_nonvacuous",
+      "justification": "Under positive absolutely continuous mass and r_s < A, the theorem gives ν ≠ δ_{1/2}, equality of the stationary law with the measure of density `SpectralPhaseTransitionGeneralizedHermiteLaw.statDensity`, square integrability of that density, and a squared norm of at least 1. Square integrability gives the finite upper side."
+    },
+    {
+      "id": "C9",
+      "is_main": true,
+      "informal_statement": "Generalized Hermite law",
+      "lean_theorem": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_variance_law",
+      "lean_statement_sha256": "11f999f51e97927ca5991b2a9e644d672be060746a7c32fa70ebf81c07bee53d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.gap_variance_law_nonvacuous",
+      "justification": "The multiplicity m is the root multiplicity of A in H, zero included. The factorization, the value of the cofactor at A and its being nonzero are stated, and the equivalent has the same factors as the claim. The remark for m = 0 follows from `SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite_characterization`, which gives γ_{k,0} = k!. The value at D = 0 does not affect the equivalent."
+    },
+    {
+      "id": "C10",
+      "is_main": true,
+      "informal_statement": "Scaling limit of the optimizer",
+      "lean_theorem": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_optimal_polynomial_limit",
+      "lean_statement_sha256": "6af8fd3322fa636d8a24914bf2db91366c8b71dab9aad1f493ceb8af410ba854",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.gap_optimal_polynomial_limit_nonvacuous",
+      "justification": "The sequence of depth-D minimizers is a hypothesis, and `SpectralPhaseTransitionGeneralizedHermiteLaw.optimal_mixture_unique` supplies it. For D ≥ 1 the rescaled expansion exists and is unique. Its coefficients tend to `SpectralPhaseTransitionGeneralizedHermiteLaw.limitCoeff` for every j ≤ k, and the unscaled coefficients tend to those of the k-th power of `SpectralPhaseTransitionGeneralizedHermiteLaw.rootFactor`."
+    },
+    {
+      "id": "C11",
+      "is_main": true,
+      "informal_statement": "Fixed weights and their limiting cost",
+      "lean_theorem": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_fixed_weights",
+      "lean_statement_sha256": "d67a09edc25e7af746e3c3350630ed5ffc382652f4238cd8d9afb6f1c00f908c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.gap_fixed_weights_nonvacuous",
+      "justification": "The polynomial q is fixed before D. Both directions of the equivalence are stated, and the monomial solution is shown to be admissible. The limit of the ratio is the stated double factorial over `SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst`. For k = m = 0 the natural subtraction gives 0!! = 1, the value set for (−1)!!."
+    },
+    {
+      "id": "C12",
+      "is_main": false,
+      "informal_statement": "Exact penalty and monotonicity",
+      "lean_theorem": "SpectralPhaseTransitionGeneralizedHermiteLaw.fixed_weight_price",
+      "lean_statement_sha256": "75e8170ea1534140666114643f8789913d536f4d22e7e5f443be8162bd3c6007",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The product formula holds for every k and m. The value 1 for k ≤ 1, the strict inequality for k ≥ 2 and every m, and strict growth in m for k ≥ 2 are all stated. At k = m = 0 the natural subtraction gives 0!! = 1, the value set for (−1)!!."
+    },
+    {
+      "id": "C13",
+      "is_main": false,
+      "informal_statement": "Two baselines in the gap phase",
+      "lean_theorem": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_mixing_gain",
+      "lean_statement_sha256": "8ceddfcd8d6e05be5d6c2c50850365d4abfa48cc97cd888c676f7f3ed62fa118",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.gap_mixing_gain_nonvacuous",
+      "justification": "The first assertion is the equivalent for the ratio to the same H without extra depths. The second is a two-sided order statement for the ratio to the plain forest. Both hold under the gap hypotheses, with m the root multiplicity of A in H."
+    },
+    {
+      "id": "C14",
+      "is_main": true,
+      "informal_statement": "Mirrored atoms",
+      "lean_theorem": "SpectralPhaseTransitionGeneralizedHermiteLaw.beyond_singular_mass",
+      "lean_statement_sha256": "dd88ef41a8074ff2d2a1cd902e134a4d32553caf6201f3496f4c2b887fa34c1f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.beyond_singular_mass_nonvacuous",
+      "justification": "The norm bound and its strict comparison with √2 are stated for every a in (0,1/3]. For the mixture the theorem gives all hypotheses of the gap phase and the variance equivalent for every d, k and H. The other conclusions of Part 2 follow by applying `SpectralPhaseTransitionGeneralizedHermiteLaw.gap_stationary_density`, `SpectralPhaseTransitionGeneralizedHermiteLaw.gap_optimal_polynomial_limit`, `SpectralPhaseTransitionGeneralizedHermiteLaw.gap_fixed_weights` and `SpectralPhaseTransitionGeneralizedHermiteLaw.gap_mixing_gain` to the hypotheses it supplies. `SpectralPhaseTransitionGeneralizedHermiteLaw.explicit_law_beyond_singular_mass` shows that the inner hypotheses can be met."
+    },
+    {
+      "id": "C15",
+      "is_main": true,
+      "informal_statement": "Explicit violation of the mass bound",
+      "lean_theorem": "SpectralPhaseTransitionGeneralizedHermiteLaw.explicit_law_beyond_singular_mass",
+      "lean_statement_sha256": "5b1e9ea446b25c43f4aa1117fc8f7970f49fe2756bfcc02759f5f7473a4abd14",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The law is named explicitly, and every relation of the displayed chain is stated, with the exact value of A and the exact singular mass. The theorem also gives the hypotheses of the gap phase, so `SpectralPhaseTransitionGeneralizedHermiteLaw.gap_stationary_density`, `SpectralPhaseTransitionGeneralizedHermiteLaw.gap_variance_law`, `SpectralPhaseTransitionGeneralizedHermiteLaw.gap_optimal_polynomial_limit`, `SpectralPhaseTransitionGeneralizedHermiteLaw.gap_fixed_weights` and `SpectralPhaseTransitionGeneralizedHermiteLaw.gap_mixing_gain` apply to this law for all d, k and H."
+    },
+    {
+      "id": "C16",
+      "is_main": false,
+      "informal_statement": "Threshold equivalence",
+      "lean_theorem": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_iff",
+      "lean_statement_sha256": "642bfaada63915dab2b592c432dcd3e9395387ae575e669ff3275f9e93ae3acd",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.supercritical_iff_nonvacuous",
+      "justification": "The equivalence is stated in both directions with the threshold `SpectralPhaseTransitionGeneralizedHermiteLaw.criticalWeight`. It needs only that g is a probability density on (0,1), so it covers the densities in L^p of the claim."
+    },
+    {
+      "id": "C17",
+      "is_main": false,
+      "informal_statement": "Wandering subspace and purity",
+      "lean_theorem": "SpectralPhaseTransitionGeneralizedHermiteLaw.shift_is_pure",
+      "lean_statement_sha256": "38927a5213df12ee917580f31120803d54a59d2011df2592e779f2f154a8f82f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.shift_is_pure_nonvacuous",
+      "justification": "For a in (0,1) with a ≠ 1/2, which the supercritical regime implies by `SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_iff`, the theorem gives the isometry identity and the trivial intersection of the ranges. It adds that the Wold coefficients lie in the kernel of the adjoint and that their squared norms sum to the squared norm of the vector."
+    },
+    {
+      "id": "C18",
+      "is_main": true,
+      "informal_statement": "Scattering and the one-dimensional constant",
+      "lean_theorem": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_scattering",
+      "lean_statement_sha256": "86d183cd9af2b92822169d49f5a48194e05ee173d000e545c6171141e40131aa",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.supercritical_scattering_nonvacuous",
+      "justification": "The geometric decay is stated for `SpectralPhaseTransitionGeneralizedHermiteLaw.scatterTerm`. Summable coefficient norms for the seed and for the whole double family give absolute convergence in the Wiener space. Continuity, periodicity, values in the wandering subspace, evenness of the squared norm, a constant above 1 and the limit of the normalized one-dimensional energy are stated. The constant is a real number and so is finite. The exponent p may also be infinite."
+    },
+    {
+      "id": "C19",
+      "is_main": true,
+      "informal_statement": "Supercritical polynomial variance",
+      "lean_theorem": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_variance_law",
+      "lean_statement_sha256": "c80ce45bf1a5715492da665c9102490dd4cd2f3c701f3fd7805f320d60f5e043",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.supercritical_variance_law_nonvacuous",
+      "justification": "The limit is stated for every d ≥ 1 and every real polynomial P, with the constant `SpectralPhaseTransitionGeneralizedHermiteLaw.dimConst` and the circle integral `SpectralPhaseTransitionGeneralizedHermiteLaw.superForm`, which are the factors of the claim. The hypotheses are those of the supercritical regime, with p > 1 and p infinite also allowed."
+    },
+    {
+      "id": "C20",
+      "is_main": true,
+      "informal_statement": "Collapse of polynomial improvement",
+      "lean_theorem": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_collapse",
+      "lean_statement_sha256": "0def006ca194c7127a575b6cd42adc1b0f0721aefce5ba1e1be6cdb00ea17079",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.supercritical_collapse_nonvacuous",
+      "justification": "The theorem states positivity of the limiting minimum, the limit of the scaled variance, attainment by exactly one polynomial, coefficientwise convergence of the depth-D minimizers, and the limit of the ratio with its value in (0,1]. It holds for every d ≥ 1, every k and every H with H(1) = 1."
+    },
+    {
+      "id": "C21",
+      "is_main": true,
+      "informal_statement": "Cut independence and the circle integral",
+      "lean_theorem": "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_variance_law",
+      "lean_statement_sha256": "26933a3309ad3532fd1792bfabe87f5f3b91d86302ad4a9b9f27c9e3d77f8d24",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.pure_atom_variance_law_nonvacuous",
+      "justification": "Independence of the cut is stated for all pairs of depths and all pairs of cuts in (0,1), through `SpectralPhaseTransitionGeneralizedHermiteLaw.hsInner`. The limit holds for every real polynomial, with the constant `SpectralPhaseTransitionGeneralizedHermiteLaw.dimConst` and the integral `SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm`. The midpoint cut is included."
+    },
+    {
+      "id": "C22",
+      "is_main": true,
+      "informal_statement": "Legendre constant",
+      "lean_theorem": "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_legendre",
+      "lean_statement_sha256": "0ef3f49ce9710154c0f77f07e8bd2d9f4b3e05607a9642bb0c9b41055d3e8e0a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.pure_atom_legendre_nonvacuous",
+      "justification": "The equivalent is stated for every d ≥ 1 and every a in (0,1), with the Legendre polynomial `SpectralPhaseTransitionGeneralizedHermiteLaw.legendrePoly` of index d − 1 at 3. The four listed values 1, 3, 13 and 63 are part of the theorem."
+    },
+    {
+      "id": "C23",
+      "is_main": true,
+      "informal_statement": "Saturation for $H=1$",
+      "lean_theorem": "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_saturation",
+      "lean_statement_sha256": "0266d1feac3fe14fdedb9966ca260dd11d654ea4dbef6b455bbd3362f84ef420",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.pure_atom_saturation_nonvacuous",
+      "justification": "For every k the theorem gives the equivalent, positivity, attainment by exactly one polynomial and convergence of the depth-D minimizers. It gives the value P_{d−1}(3) at k = 0, and 2^{d−1} for every k ≥ d − 1 with (2 − z)^{d−1} as a minimizer. Uniqueness of that minimizer comes from the first part. The comparison is strict for d ≥ 2 and is an equality for d = 1. The value 2^{d−1} for all k ≥ d − 1 shows that further depths bring nothing."
+    },
+    {
+      "id": "C24",
+      "is_main": true,
+      "informal_statement": "Signed averages of purely random partition trees across consecutive depths reduce white-noise variance via a sharp spectral phase transition. When the split law's singular part has L² spectral radius below the growth factor A, k extra depths cut variance as (C/D)^{k+m} with an exact generalized Hermite constant, strictly past the singular-mass barrier. Above a single-atom threshold, this gain collapses to a constant, and pure-atom splits saturate at k = d − 1.\n>\n> We prove an exact L² spectral-radius criterion and generalized Hermite law for depth-mixed random forests that also covers some split laws with √2 times the singular mass above A, and base polynomials that vanish at A, together with an exact supercritical Wold-scattering law showing complete collapse of polynomial depth-mixing reduction and exact saturation at k = d - 1 for pure-atom splits.",
+      "lean_theorem": "SpectralPhaseTransitionGeneralizedHermiteLaw.forest_optimal_depth_mixing_variance_synthesis",
+      "lean_statement_sha256": "a765b57fcdb41315b735ff84dc7cafd620ae246c361f090937e75df05976eb02",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.forest_optimal_depth_mixing_variance_synthesis_nonvacuous",
+      "justification": "The theorem joins the radius identity, the stationary density and the Hermite equivalent in the gap phase, a split law beyond the singular-mass barrier, a positive limit in the supercritical phase, and the pure-atom limit with its value for k ≥ d − 1. The reduction by (C/D)^{k+m} against the plain forest follows from two instances of the equivalent and is stated as an order in `SpectralPhaseTransitionGeneralizedHermiteLaw.gap_mixing_gain`. The gap phase needs positive absolutely continuous mass and r_s < A, as the source says next to the quotation. The Wold formula for the supercritical limit is in `SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_collapse`."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.IsUnitDensity",
+      "kind": "junk_value_api",
+      "justification": "Integrability of g on (0,1) is a separate condition of the definition, so the integral is not the default 0. The value 1 excludes that default as well."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.admissible",
+      "kind": "junk_value_api",
+      "justification": "The Lean degree of the zero polynomial is 0, but q(1) = 1 excludes that polynomial."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm",
+      "kind": "division_operator",
+      "justification": "The inverse is of (3 − 2√2 cos θ)^d. Since 2√2 < 3 the base is above 0 for every θ, so no inverse of 0 occurs."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm",
+      "kind": "junk_value_api",
+      "justification": "The square root is of the constant 2."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.beyond_singular_mass",
+      "kind": "division_operator",
+      "justification": "The divisors 3, 4, 9 and 2 are nonzero constants. The quotient by D and the inverse of the last factor matter for large D alone, where D > 0. There the determinant is positive by `SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup`, as ν has a density part and is not δ_{1/2}."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.beyond_singular_mass",
+      "kind": "junk_value_api",
+      "justification": "The square roots of 2 and of (5 + 2√2)/4 are of positive constants, and the determinant is positive by `SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup`."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.branchValue",
+      "kind": "division_operator",
+      "justification": "The definition assumes nothing about v. The quotients x/v and (x − v)/(1 − v) stand in branches guarded by x < v and v < x. For x in (0,1) and v in (0,1), as in `SpectralPhaseTransitionGeneralizedHermiteLaw.transfer_operator_setup` almost everywhere, both divisors are nonzero."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.circleForm",
+      "kind": "division_operator",
+      "justification": "The inverse is of 2π, which is nonzero."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.circleForm",
+      "kind": "junk_value_api",
+      "justification": "The definition assumes nothing about w. The weight of `SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm` is continuous. That of `SpectralPhaseTransitionGeneralizedHermiteLaw.superForm` is continuous in the regime of `SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_scattering`, which proves continuity of the profile. The integrands are then integrable on the bounded interval."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.clmOf",
+      "kind": "junk_value_api",
+      "justification": "An operator with the given values is unique, so the choice has no effect. `SpectralPhaseTransitionGeneralizedHermiteLaw.forest_operator_setup` and `SpectralPhaseTransitionGeneralizedHermiteLaw.transfer_operator_setup` prove existence through the stated values."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.covMatrix",
+      "kind": "junk_value_api",
+      "justification": "The logarithm is taken of L, which lies in (0,1) almost surely under the tilted law when ν is a probability measure with ν (0,1) = 1, by `SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup`. The value log 0 = 0 then has no effect."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.criticalWeight",
+      "kind": "division_operator",
+      "justification": "The definition assumes nothing about its denominator. `SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_iff` assumes a in (0,1) and a probability density g. Then √a + √(1 − a) ≤ √2 and the growth factor of g is above 0, so the denominator is above 0."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.criticalWeight",
+      "kind": "junk_value_api",
+      "justification": "The definition assumes nothing about a. `SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_iff` assumes a in (0,1), so a and 1 − a are positive under the square roots."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.densitySq",
+      "kind": "junk_value_api",
+      "justification": "The integral has the default 0 when the square is not integrable. `SpectralPhaseTransitionGeneralizedHermiteLaw.gap_stationary_density` proves square integrability and a value of at least 1 under the gap hypotheses."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.dimConst",
+      "kind": "division_operator",
+      "justification": "The divisors 2 and the real power of 4π are nonzero for every d."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.essRadius",
+      "kind": "junk_value_api",
+      "justification": "The supremum is in [0,∞], where every set has one. An empty essential spectrum gives 0, the usual convention."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.explicit_law_beyond_singular_mass",
+      "kind": "division_operator",
+      "justification": "The divisors 100, 4, 3, 75 and √3 are nonzero constants."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.explicit_law_beyond_singular_mass",
+      "kind": "junk_value_api",
+      "justification": "The square roots are of positive constants. The singular mass turned into a real number is at most 1, since ν is a probability measure."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.fixed_weight_price",
+      "kind": "division_operator",
+      "justification": "The divisor `SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst` k m is above 0 for all natural k and m, being a product of powers of 2, a factorial and a Gamma value at a positive number, divided by √π. The natural divisions by 2 are the stated floor and ceiling."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.fixed_weight_price",
+      "kind": "nat_truncating_sub",
+      "justification": "The natural subtraction 2k + 2m − 1 truncates at k = m = 0 alone. There it gives 0!! = 1, the value set for (−1)!!. The subtraction of 1/2 is in the reals."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp",
+      "kind": "junk_value_api",
+      "justification": "`SpectralPhaseTransitionGeneralizedHermiteLaw.forest_operator_setup` proves that the integrand is integrable for every h and D when ν (0,1) = 1, so the mean is not the default 0."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar",
+      "kind": "junk_value_api",
+      "justification": "`SpectralPhaseTransitionGeneralizedHermiteLaw.forest_operator_setup` proves that the squared norm of each shift combination is finite when ν (0,1) = 1, so the conversion to a real number loses nothing."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.forest_operator_setup",
+      "kind": "junk_value_api",
+      "justification": "The theorem states integrability next to the integral. In the formula for depth 0 the function h is square-integrable on a probability space and therefore integrable."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.forest_optimal_depth_mixing_variance_synthesis",
+      "kind": "division_operator",
+      "justification": "The constant divisors are nonzero. The quotients by D and by the scale at depth D matter for large D alone, where D > 0. The determinant in the gap part is positive by `SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup`, and ε > 0 is a hypothesis of the supercritical part."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.forest_optimal_depth_mixing_variance_synthesis",
+      "kind": "junk_value_api",
+      "justification": "The singular mass is at most 1, so its conversion to a real number is exact. The square roots are of the constant 2 and of a determinant that is positive by `SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup`."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.forest_optimal_depth_mixing_variance_synthesis",
+      "kind": "nat_truncating_sub",
+      "justification": "The natural subtraction d − 1 has d ≥ 1 by [NeZero d], so it does not truncate. The exponents of D use real subtraction."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gapConst",
+      "kind": "division_operator",
+      "justification": "The definition does not exclude a zero denominator. `SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup` proves a growth factor above 1 and, for ν ≠ δ_{1/2}, a positive variance. `SpectralPhaseTransitionGeneralizedHermiteLaw.gap_stationary_density` gives ν ≠ δ_{1/2} under the gap hypotheses."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gapSeed",
+      "kind": "division_operator",
+      "justification": "The one division is by the constant 2 in the exponent."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gapSeed",
+      "kind": "junk_value_api",
+      "justification": "The square root is of the constant 2."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_fixed_weights",
+      "kind": "division_operator",
+      "justification": "The denominator `SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar` is above 0 by `SpectralPhaseTransitionGeneralizedHermiteLaw.optimal_mixture_unique`, and `SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst` is above 0. The remaining division is by 2 in an exponent."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_fixed_weights",
+      "kind": "nat_truncating_sub",
+      "justification": "The natural subtraction 2k + 2m − 1 truncates at k = m = 0 alone and gives 0!! = 1, the value set for (−1)!!. The exponent of D uses real subtraction."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_mixing_gain",
+      "kind": "division_operator",
+      "justification": "The denominators `SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar` at k = 0 are above 0 by `SpectralPhaseTransitionGeneralizedHermiteLaw.optimal_mixture_unique`, for H and for the constant 1. The constant `SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst` 0 m is above 0, and the quotient by D matters for large D alone."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_optimal_polynomial_limit",
+      "kind": "division_operator",
+      "justification": "The one division is by 2 in the exponent of D."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_optimal_polynomial_limit",
+      "kind": "junk_value_api",
+      "justification": "The square root is of a natural number D, which is nonnegative."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_stationary_density",
+      "kind": "division_operator",
+      "justification": "The one division is 1/2 in the law δ_{1/2}."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_variance_law",
+      "kind": "division_operator",
+      "justification": "The divisors 9 and 2 are constants. The quotient by D and the inverse of the last factor matter for large D alone, where D > 0. The determinant is positive by `SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup`, as ν ≠ δ_{1/2} by `SpectralPhaseTransitionGeneralizedHermiteLaw.gap_stationary_density`."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_variance_law",
+      "kind": "junk_value_api",
+      "justification": "The square root is of the determinant of the covariance matrix, which is positive by `SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup` since ν ≠ δ_{1/2}."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite",
+      "kind": "division_operator",
+      "justification": "The natural division k/2 is the stated floor, and the real divisions are 1/2."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite",
+      "kind": "modulo_operator",
+      "justification": "The remainder of k by 2 is a parity test on a natural number, with the nonzero modulus 2."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite_characterization",
+      "kind": "division_operator",
+      "justification": "The one division is by 2 in the exponent of the Gaussian weight."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite_characterization",
+      "kind": "junk_value_api",
+      "justification": "The integrands are polynomials times a Gaussian and are integrable. The degree in natural numbers is paired with a monic condition, which excludes the zero polynomial."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor",
+      "kind": "junk_value_api",
+      "justification": "The definition assumes nothing about ν. For a probability measure with ν (0,1) = 1 the integrand is bounded and measurable, hence integrable, and both square roots are of positive numbers almost everywhere."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst",
+      "kind": "division_operator",
+      "justification": "The divisor √π is nonzero. The natural divisions k/2 and (k + 1)/2 are the floor and the ceiling of k/2, as stated."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst",
+      "kind": "junk_value_api",
+      "justification": "The square root is of π."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.hsInner",
+      "kind": "division_operator",
+      "justification": "The one division is by the constant 4 in the polarization identity."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.hsInner",
+      "kind": "junk_value_api",
+      "justification": "Sums and differences of forest operators have finite squared norm by `SpectralPhaseTransitionGeneralizedHermiteLaw.forest_kernel`, as a sum or difference of square-integrable kernels is square-integrable. Both conversions to real numbers are then exact in `SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_variance_law`."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.hsNormSq",
+      "kind": "junk_value_api",
+      "justification": "The suprema are in [0,∞], where every family has one. The empty set gives the value 0 and does not raise the supremum."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.laguerre",
+      "kind": "division_operator",
+      "justification": "The divisor is s factorial, which is nonzero."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.laguerre",
+      "kind": "nat_truncating_sub",
+      "justification": "The natural subtraction r − s has s ≤ r, as s runs below r + 1."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.leadValue",
+      "kind": "division_operator",
+      "justification": "The divisor is the factorial of the root multiplicity, which is nonzero."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.legendrePoly",
+      "kind": "division_operator",
+      "justification": "The inverse is of 2^n n factorial, which is nonzero."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.limitCoeff",
+      "kind": "division_operator",
+      "justification": "The natural division halves k − j in the branch where j and k have the same parity. For j ≤ k the difference is even and the division exact."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.limitCoeff",
+      "kind": "modulo_operator",
+      "justification": "The remainders of j and k by 2 compare the parities of natural numbers, with the nonzero modulus 2."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.limitCoeff",
+      "kind": "nat_truncating_sub",
+      "justification": "The natural subtraction k − j truncates for j > k. `SpectralPhaseTransitionGeneralizedHermiteLaw.gap_optimal_polynomial_limit` takes j from 0 to k, where it is exact."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.meanLog",
+      "kind": "junk_value_api",
+      "justification": "`SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup` proves that −log L is square-integrable and that L lies in (0,1) almost surely when ν (0,1) = 1. The integral is then not a default, and the logarithm is of a positive number."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.mirrorLaw",
+      "kind": "division_operator",
+      "justification": "The inverse is of the constant 2 in the extended nonnegative reals."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin",
+      "kind": "junk_value_api",
+      "justification": "The definition assumes nothing about Q. Attainment is proved for the forest variance by `SpectralPhaseTransitionGeneralizedHermiteLaw.optimal_mixture_unique`, for `SpectralPhaseTransitionGeneralizedHermiteLaw.superForm` by `SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_collapse` and for `SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm` by `SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_saturation`."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_legendre",
+      "kind": "division_operator",
+      "justification": "The constant divisors are nonzero. The quotient by the power of 4πD matters for large D alone, where D > 0."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_legendre",
+      "kind": "junk_value_api",
+      "justification": "The squared norm is at most 2^D by `SpectralPhaseTransitionGeneralizedHermiteLaw.forest_operator_setup`, so its conversion to a real number is exact."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_legendre",
+      "kind": "nat_truncating_sub",
+      "justification": "The natural subtraction d − 1 has d ≥ 1 by [NeZero d]. The exponents use real subtraction."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_saturation",
+      "kind": "division_operator",
+      "justification": "The constant divisors are nonzero. The quotient by the power of 4πD matters for large D alone, where D > 0."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_saturation",
+      "kind": "nat_truncating_sub",
+      "justification": "The natural subtraction d − 1 has d ≥ 1 by [NeZero d]. The exponents use real subtraction."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_variance_law",
+      "kind": "division_operator",
+      "justification": "The scale 2^D times a real power of D is above 0 for D ≥ 1, and the limit does not depend on D = 0. The other division is by 2 in an exponent."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.realChoose",
+      "kind": "division_operator",
+      "justification": "The divisor is n factorial, which is nonzero."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.rootFactor",
+      "kind": "division_operator",
+      "justification": "The definition does not exclude A = 1. `SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup` proves that the growth factor of a split law is above 1, so 1 − A is nonzero in each theorem on split laws."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.scatterTerm",
+      "kind": "division_operator",
+      "justification": "The definition does not exclude ε = 0. `SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_scattering` assumes ε in (0,1), so √2 ε is nonzero."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.scatterTerm",
+      "kind": "junk_value_api",
+      "justification": "The square root is of the constant 2."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.shiftComb",
+      "kind": "junk_value_api",
+      "justification": "The degree sets the range of the sum. For P = 0 the range has one term with coefficient 0, so the sum is 0 as it should be."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV",
+      "kind": "division_operator",
+      "justification": "The inverse is of √2, which is nonzero."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV",
+      "kind": "junk_value_api",
+      "justification": "The square root is of the constant 2."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.shift_is_pure",
+      "kind": "division_operator",
+      "justification": "The one division is 1/2 in the hypothesis a ≠ 1/2."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.spectral_radius_identity",
+      "kind": "division_operator",
+      "justification": "The exponent 1/D has the value 0 at D = 0 in Lean. The upper limit as D tends to infinity does not depend on that term."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.statDensity",
+      "kind": "junk_value_api",
+      "justification": "The Radon–Nikodym derivative is finite almost everywhere, so the conversion to a real number changes it on a null set."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.stationaryLaw",
+      "kind": "junk_value_api",
+      "justification": "`SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup` proves that exactly one stationary measure exists when ν (0,1) = 1, so the choice is determined."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.stripOp",
+      "kind": "junk_value_api",
+      "justification": "`SpectralPhaseTransitionGeneralizedHermiteLaw.transfer_operator_setup` proves that the integrand over the cut is integrable almost everywhere for every finite measure concentrated on (0,1)."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.stripValue",
+      "kind": "division_operator",
+      "justification": "The definition assumes nothing about v. The quotients stand in branches guarded by p.1 < v and v < p.1. For p.1 and v in (0,1), as in `SpectralPhaseTransitionGeneralizedHermiteLaw.transfer_operator_setup` almost everywhere, the numbers v, 1 − v and their square roots are nonzero."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.stripValue",
+      "kind": "junk_value_api",
+      "justification": "The definition assumes nothing about v. For v in (0,1), as in `SpectralPhaseTransitionGeneralizedHermiteLaw.transfer_operator_setup` almost everywhere, the square roots and logarithms are of positive numbers."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.superForm",
+      "kind": "junk_value_api",
+      "justification": "The square root is of the constant 2."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_collapse",
+      "kind": "division_operator",
+      "justification": "The scale is above 0 for D ≥ 1, as ε > 0. The denominators `SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar` at k = 0 are above 0 by `SpectralPhaseTransitionGeneralizedHermiteLaw.optimal_mixture_unique`, and the limiting denominator is above 0 by the first assertion of the theorem at k = 0."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_collapse",
+      "kind": "junk_value_api",
+      "justification": "The square root is of the constant 2."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_iff",
+      "kind": "division_operator",
+      "justification": "The one division is 1/2 in a ≠ 1/2."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_iff",
+      "kind": "junk_value_api",
+      "justification": "The square root is of the constant 2."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_scattering",
+      "kind": "division_operator",
+      "justification": "The divisor (2ε²)^n is nonzero as ε > 0, and 2π is a nonzero constant."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_scattering",
+      "kind": "junk_value_api",
+      "justification": "The conversion to a real number is exact by `SpectralPhaseTransitionGeneralizedHermiteLaw.forest_operator_setup`. The interval integral is of a continuous function on a bounded interval, as the theorem proves continuity of the profile. The square root is of the constant 2."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_variance_law",
+      "kind": "division_operator",
+      "justification": "The scale (2ε²)^D times a real power of D is above 0 for D ≥ 1, as ε > 0. The limit does not depend on D = 0."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_variance_law",
+      "kind": "junk_value_api",
+      "justification": "The square root is of the constant 2."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.tiltedLaw",
+      "kind": "division_operator",
+      "justification": "The definition does not exclude a zero growth factor. `SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup` proves that it is above 1 when ν is a probability measure with ν (0,1) = 1."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.tiltedLaw",
+      "kind": "junk_value_api",
+      "justification": "The definition assumes nothing about ν. When ν (0,1) = 1, as in `SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup`, both square roots are of positive numbers almost everywhere."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup",
+      "kind": "division_operator",
+      "justification": "The divisor d is nonzero by [NeZero d], and the inverse is of the growth factor, which the first assertion of the theorem puts above 1. The other division is 1/2."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup",
+      "kind": "junk_value_api",
+      "justification": "The test functions are measurable and bounded, so both integrals are of integrable functions. The square roots and the logarithm are of positive numbers almost everywhere when ν (0,1) = 1."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup",
+      "kind": "nat_truncating_sub",
+      "justification": "The natural subtraction d − 1 in the exponent has d ≥ 1 by [NeZero d]. The subtraction 1 − v is in the reals."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.transferOp",
+      "kind": "junk_value_api",
+      "justification": "`SpectralPhaseTransitionGeneralizedHermiteLaw.transfer_operator_setup` proves that the integrand over the cut is integrable almost everywhere for every finite measure concentrated on (0,1)."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.transfer_operator_setup",
+      "kind": "junk_value_api",
+      "justification": "The theorem states integrability of both integrands next to the integral formulas."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.varLog",
+      "kind": "junk_value_api",
+      "justification": "The logarithm is of L, which lies in (0,1) almost surely under the tilted law when ν (0,1) = 1, and −log L is square-integrable by `SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup`."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.white_noise_variance",
+      "kind": "division_operator",
+      "justification": "The hypothesis 0 < n makes n and √n nonzero."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.white_noise_variance",
+      "kind": "junk_value_api",
+      "justification": "The kernel is square-integrable by the first assertion, so its action on h and the outer integral of the squared row norms are of integrable functions. The square root is of n with 0 < n."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.woldProfile",
+      "kind": "junk_value_api",
+      "justification": "`SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_scattering` proves that the double family of coefficient norms is summable, so the sum over n converges absolutely at every θ."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.woldSum",
+      "kind": "junk_value_api",
+      "justification": "The sum is 0 at an angle where the family is not summable. `SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_scattering` proves summable coefficient norms for the seed and for every scattering term."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction 3 − 2√2 cos θ is in the reals."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.cutBox",
+      "kind": "nat_truncating_sub",
+      "justification": "The difference of the two corner entries is in the reals."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.dimConst",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction d − 1 is in the reals, after the cast of d."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction m − 1/2 is in the reals, after the cast of m."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.legendrePoly",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction X² − 1 is in the real polynomials."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.mirrorLaw",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction 1 − a is in the reals."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.mixLaw",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction 1 − ε is in the reals. The conversion to a weight counts a negative value as 0, which does not occur for ε in (0,1), as `SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_scattering` assumes."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_variance_law",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction d − 1 in the exponent is in the reals, after the cast of d."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.realChoose",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction x − i is in the reals."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.scatterTerm",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction 1 − ε is in the reals."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_collapse",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction d − 1 in the exponent is in the reals, after the cast of d."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_variance_law",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction d − 1 in the exponent is in the reals, after the cast of d."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.tiltedLaw",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction 1 − v is in the reals."
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.woldCoeff",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction is of bounded operators."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.shiftComb",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “The random partition tree and the forest operators” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The sum over j from 0 to the degree of P of the j-th coefficient times the forest operator at depth D + j. For P = 0 it is one zero term."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “The random partition tree and the forest operators” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The bounded operator on real L² of the cube whose value at h is the mean over the tree law of the depth-D leaf projection of h, or 0 if no bounded operator has these values. `SpectralPhaseTransitionGeneralizedHermiteLaw.forest_operator_setup` proves the values and the integrability when ν (0,1) = 1."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.leafProj",
+      "discipline": "stat-ml",
+      "canonical_reference": "Reed and Simon, Methods of Modern Mathematical Physics I: Functional Analysis, Academic Press (orthogonal projections); then the section “The random partition tree and the forest operators” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The orthogonal projection of real L² of the cube onto the closure of the span of the set of leafwise constant classes at depth D."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.leafConstant",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “The random partition tree and the forest operators” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The real L² classes on the cube that are almost everywhere equal to a constant on the open box of each word of length D. The constant may differ from box to box."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.leaf",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “The random partition tree and the forest operators” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The product of the open intervals between the two corners of the box of w. Boundaries are left out. The definition does not say that the interval is nonempty."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.nodeBox",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “The random partition tree and the forest operators” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Recursion on the word of a node. The empty word has corners 0 and 1 in every coordinate, and b :: w cuts the box of w at the split ω w on the side b. The latest step comes first in the word."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.cutBox",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “The random partition tree and the forest operators” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The child of a box, given as a pair of corners, on one side of a cut in coordinate c.1 at relative position c.2. The side true replaces the lower corner entry and the side false the upper one. The definition assumes nothing about c.2 or about the order of the corners."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.cube",
+      "discipline": "stat-ml",
+      "canonical_reference": "Rudin, Real and Complex Analysis, McGraw-Hill (product measures); then the section “Conventions” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The product of d copies of Lebesgue measure on (0,1), as a measure on functions from Fin d to the reals. The dimension d may be 0 here, where the product is a point mass; the theorems on forests assume d nonzero through [NeZero d]."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure",
+      "discipline": "stat-ml",
+      "canonical_reference": "Rudin, Real and Complex Analysis, McGraw-Hill (Lebesgue measure); then the section “Conventions” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Lebesgue measure on the real line restricted to the open interval (0,1). The endpoints are left out, which changes a null set."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.treeLaw",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “The random partition tree and the forest operators” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The product over all finite Boolean words of the law of one split, so the splits are independent. It takes ν with an instance saying that ν is a probability measure. It does not ask that ν is concentrated on (0,1); `SpectralPhaseTransitionGeneralizedHermiteLaw.forest_operator_setup` assumes that."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.nodeLaw",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “The random partition tree and the forest operators” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The product of the uniform law on the d coordinates and the measure ν. It takes d nonzero through [NeZero d]. It does not ask that ν is a probability measure or lives on (0,1)."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.clmOf",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “Conventions” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A bounded linear operator whose value at every x is F x, if one exists, and the zero operator otherwise. Such an operator is unique, so the choice has no effect. The definition does not assert existence."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.hsNormSq",
+      "discipline": "stat-ml",
+      "canonical_reference": "Reed and Simon, Methods of Modern Mathematical Physics I: Functional Analysis, Academic Press (Hilbert–Schmidt operators); then the section “The random partition tree and the forest operators” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The supremum over finite orthonormal sets of the sum of the squared norms of T e, in [0,∞], for a bounded operator on a real inner product space. The value ∞ is allowed."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “The random partition tree and the forest operators” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The squared Hilbert–Schmidt norm of the shift combination of P at depth D, as a real number. The factor σ²/n of the noise model is not part of it."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.classOf",
+      "discipline": "stat-ml",
+      "canonical_reference": "Rudin, Real and Complex Analysis, McGraw-Hill (L^p spaces); then the section “Conventions” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The L² class of f for the measure μ when f is square-integrable, and 0 for every other f. The value 0 is a default and not a claim about f."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.IsWhiteNoise",
+      "discipline": "stat-ml",
+      "canonical_reference": "Nualart, The Malliavin Calculus and Related Topics, Springer (isonormal Gaussian process); then the section “The random partition tree and the forest operators” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Two conditions on W under P: every W h has the centred Gaussian law with variance ‖h‖², and W is almost surely linear in each linear combination of two vectors. The null set may depend on the combination. The definition does not assert that such a W exists."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.stripOp",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “The log-gap half-strip and the Wold profile” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The bounded operator on complex L² of the strip given by the integral of the branches over m, or 0 if no bounded operator has these values. The definition assumes nothing about m; `SpectralPhaseTransitionGeneralizedHermiteLaw.transfer_operator_setup` assumes that m is finite and concentrated on (0,1) and proves the integral formula."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.stripValue",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “The log-gap half-strip and the Wold profile” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The value at p of the two branches of the strip operator at cut v, with factors 1/√v and 1/√(1 − v) and shifts by log v and log (1 − v). At p.1 = v both terms are 0. The definition assumes nothing about v."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure",
+      "discipline": "stat-ml",
+      "canonical_reference": "Rudin, Real and Complex Analysis, McGraw-Hill (product measures); then the section “The log-gap half-strip and the Wold profile” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The product of Lebesgue measure on (0,1) and Lebesgue measure on the real line."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.transferOp",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “Transfer operators on `L²(0,1)`” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The bounded operator on complex L²(0,1) given by the integral of the two branches over m, or 0 if no bounded operator has these values. The definition assumes nothing about m; `SpectralPhaseTransitionGeneralizedHermiteLaw.transfer_operator_setup` assumes that m is finite and concentrated on (0,1) and proves the integral formula."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.branchValue",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “Transfer operators on `L²(0,1)`” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The integrand of the transfer operator at x and v: the lower branch where x < v and the upper branch where v < x, with complex powers of v and of 1 − v. At x = v both terms are 0. The definition assumes nothing about v, x or t."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.covMatrix",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “The tilted law, its moments and the stationary law” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The d by d real matrix whose (i,j) entry is a covariance under the product of the tilted law of ν and the uniform law on the d coordinates. The two functions are minus the logarithm of the second entry of the pair where the coordinate is i, and 0 elsewhere, and the same with j in place of i. The definition assumes nothing about ν, so the tilted law need not be a probability measure here: for ν = 0 it is the zero measure and every entry is 0. `SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup` assumes a probability measure with ν (0,1) = 1 and proves that the tilted law is then a probability measure. The definition takes d nonzero through [NeZero d]."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.tiltedLaw",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “The tilted law, its moments and the stationary law” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The inverse of the growth factor times the sum of two images: the measure with density √v with respect to ν under v ↦ (0,v) and the measure with density √(1 − v) with respect to ν under v ↦ (v,1 − v). The definition does not say that it is a probability measure; `SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup` proves that when ν is a probability measure with ν (0,1) = 1."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “The tilted law, its moments and the stationary law” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The integral over ν of √v + √(1 − v). Lean takes the square root of a negative number as 0 and the integral of a function that is not integrable as 0. The definition assumes nothing about ν; `SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup` assumes a probability measure with ν (0,1) = 1."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.gapConst",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “The tilted law, its moments and the stationary law” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A² μ² / (2 v (A − 1)²) for the growth factor A, the mean μ and the variance v of −log L. The definition does not exclude a zero denominator, where Lean gives the value 0; `SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup` proves that the value is positive for ν ≠ δ_{1/2}."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.varLog",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “The tilted law, its moments and the stationary law” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The variance under the tilted law of minus the logarithm of the second coordinate. The definition does not say that it is positive; `SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup` proves that for ν ≠ δ_{1/2}."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.meanLog",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “The tilted law, its moments and the stationary law” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The integral over the tilted law of minus the logarithm of the second coordinate. Lean sets log 0 = 0. The definition does not say that the value is positive or that the integrand is integrable; `SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup` proves both when ν is a probability measure with ν (0,1) = 1."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.stationaryLaw",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “The tilted law, its moments and the stationary law” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A chosen stationary measure if one exists, and the zero measure otherwise. `SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup` proves existence and uniqueness when ν is a probability measure with ν (0,1) = 1."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.IsStationary",
+      "discipline": "stat-ml",
+      "canonical_reference": "Alsmeyer, Iksanov and Rösler, On distributional properties of perpetuities, arXiv:0803.3716; then the section “The tilted law, its moments and the stationary law” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "μ' is a probability measure with μ' [0,1] = 1, and it is the law of B + L X' when (B,L) has the tilted law and X' has law μ' and is independent of it. Existence and uniqueness are not part of it."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “Generalized Hermite constants and polynomials” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "2^(k+m) / √π times the factorial of k/2 rounded down times the Gamma function at k/2 rounded up plus m + 1/2. Here k and m are natural numbers."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite",
+      "discipline": "stat-ml",
+      "canonical_reference": "Chihara, An Introduction to Orthogonal Polynomials, Gordon and Breach (generalized Hermite polynomials); then the section “Generalized Hermite constants and polynomials” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The explicit Laguerre form in monic scaling: one formula for even k and one, with a factor X, for odd k. Degree, leading coefficient and orthogonality are not part of the definition; `SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite_characterization` proves them."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.laguerre",
+      "discipline": "stat-ml",
+      "canonical_reference": "Szegő, Orthogonal Polynomials, American Mathematical Society Colloquium Publications 23 (Laguerre polynomials); then the section “Generalized Hermite constants and polynomials” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The sum over s from 0 to r of (−1)^s times the binomial coefficient of r + α and r − s, divided by s factorial, times X^s. The definition does not restrict the real parameter α."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.realChoose",
+      "discipline": "stat-ml",
+      "canonical_reference": "Graham, Knuth and Patashnik, Concrete Mathematics, Addison-Wesley (binomial coefficients with a real upper index); then the section “Generalized Hermite constants and polynomials” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The product of x − i for i below n, divided by n factorial. The number x is any real, and n is natural."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.IsMixMinimizer",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “Minimization over depth-mixing polynomials” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "q is admissible for k and Q (H q) is at most Q (H p) for every admissible p. Existence and uniqueness are not part of it."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.admissible",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “Minimization over depth-mixing polynomials” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The real polynomials of degree at most k with value 1 at 1. The coefficients may be negative. The zero polynomial, whose Lean degree is 0, is excluded by the value at 1."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “Minimization over depth-mixing polynomials” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The infimum over admissible q of the forest variance of H q at depth D. The definition does not ask that H has value 1 at 1; `SpectralPhaseTransitionGeneralizedHermiteLaw.optimal_mixture_unique` assumes that."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “Minimization over depth-mixing polynomials” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The real infimum of Q (H q) over the admissible q. It is an infimum and not a minimum, and Lean gives 0 when the set is not bounded below. The definition assumes nothing about Q; `SpectralPhaseTransitionGeneralizedHermiteLaw.optimal_mixture_unique` proves attainment for the forest variance."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.essRadius",
+      "discipline": "stat-ml",
+      "canonical_reference": "Conway, A Course in Functional Analysis, Springer (essential spectrum); then the section “Transfer operators on `L²(0,1)`” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The supremum in [0,∞] of the absolute values over the essential spectrum of T. An empty essential spectrum gives 0."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.essSpectrum",
+      "discipline": "stat-ml",
+      "canonical_reference": "Conway, A Course in Functional Analysis, Springer (essential spectrum); then the section “Transfer operators on `L²(0,1)`” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The complex z for which z − T has no two-sided inverse modulo compact operators. It is stated for bounded operators on any complex normed space."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius",
+      "discipline": "stat-ml",
+      "canonical_reference": "Reed and Simon, Methods of Modern Mathematical Physics I: Functional Analysis, Academic Press (spectral radius); then the section “Transfer operators on `L²(0,1)`” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The spectral radius in [0,∞] over the complex numbers of the transfer operator at frequency 0 of the part of ν singular to Lebesgue measure."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.densitySq",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “The tilted law, its moments and the stationary law” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The integral over (0,1) of the square of the density of the stationary law. Lean gives 0 when the square is not integrable. `SpectralPhaseTransitionGeneralizedHermiteLaw.gap_stationary_density` proves square integrability under its hypotheses."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.statDensity",
+      "discipline": "stat-ml",
+      "canonical_reference": "Rudin, Real and Complex Analysis, McGraw-Hill (Radon–Nikodym derivative); then the section “The tilted law, its moments and the stationary law” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The Radon–Nikodym derivative of the stationary law with respect to Lebesgue measure, as a real number. It describes the absolutely continuous part alone. `SpectralPhaseTransitionGeneralizedHermiteLaw.gap_stationary_density` proves under its hypotheses that this part is the whole law."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.acMass",
+      "discipline": "stat-ml",
+      "canonical_reference": "Rudin, Real and Complex Analysis, McGraw-Hill (Lebesgue decomposition and Radon–Nikodym derivative); then the section “Transfer operators on `L²(0,1)`” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The Lebesgue integral over the real line of the Radon–Nikodym derivative of ν, as a value in [0,∞]. The definition does not say that it is positive; `SpectralPhaseTransitionGeneralizedHermiteLaw.gap_variance_law` assumes that."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.leadValue",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “Generalized Hermite constants and polynomials” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "(1 − A)^m times the m-th derivative of H at A, divided by m factorial, where m is the multiplicity of A as a root of H. The definition does not say that the value is nonzero; `SpectralPhaseTransitionGeneralizedHermiteLaw.gap_variance_law` proves that under its hypotheses."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.rootFactor",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “Generalized Hermite constants and polynomials” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The polynomial (1 − A)^(−1) (X − A). The definition does not exclude A = 1, where Lean gives the zero polynomial; `SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup` proves that the growth factor of a split law is above 1."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.limitCoeff",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “Generalized Hermite constants and polynomials” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For j of the same parity as k, (−1)^((k−j)/2) times C^((k−j)/2) times the coefficient of X^j in the generalized Hermite polynomial, and 0 for the other parity. The subtraction k − j is in the natural numbers, so the exponent is 0 for j > k."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.mixLaw",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “Mixtures with a density” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ε times κ plus (1 − ε) times the measure with density g. Each weight counts as 0 when it is negative. The definition does not ask that ε lies in (0,1); `SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_scattering` assumes that."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.densityLaw",
+      "discipline": "stat-ml",
+      "canonical_reference": "Rudin, Real and Complex Analysis, McGraw-Hill (measures with a density); then the section “Mixtures with a density” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The measure on (0,1) with density g. Negative values of g count as 0. The definition does not ask that g is a probability density."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.IsUnitDensity",
+      "discipline": "stat-ml",
+      "canonical_reference": "Rudin, Real and Complex Analysis, McGraw-Hill (integrable functions); then the section “Mixtures with a density” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "g is integrable on (0,1), almost everywhere nonnegative there, and has integral 1. Nothing is said about g outside (0,1) or about higher powers of g."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.mirrorLaw",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “Mixtures with a density” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Half the sum of the point masses at a and at 1 − a. The definition assumes nothing about a; `SpectralPhaseTransitionGeneralizedHermiteLaw.beyond_singular_mass` assumes 0 < a ≤ 1/3."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.criticalWeight",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “Mixtures with a density” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A_g / (A_g + √2 − √a − √(1 − a)), where A_g is the growth factor of the measure with density g. The definition does not exclude a zero denominator, where Lean gives 0; `SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_iff` assumes a in (0,1) and a probability density g."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.woldCoeff",
+      "discipline": "stat-ml",
+      "canonical_reference": "Sz.-Nagy and Foias, Harmonic Analysis of Operators on Hilbert Space, North-Holland (Wold decomposition); then the section “The log-gap half-strip and the Wold profile” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "(1 − V V*) applied to the r-th power of V* at h, for the operator V of the cut a. The definition does not say that V is an isometry; `SpectralPhaseTransitionGeneralizedHermiteLaw.shift_is_pure` proves that for a in (0,1) with a ≠ 1/2."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “The log-gap half-strip and the Wold profile” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "1/√2 times the strip operator of the point mass at a. The definition assumes nothing about a; `SpectralPhaseTransitionGeneralizedHermiteLaw.shift_is_pure` assumes a in (0,1) and a ≠ 1/2 and proves that the operator is an isometry with no nonzero vector in all its ranges."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.woldProfile",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “The log-gap half-strip and the Wold profile” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The Wold sum of the seed plus the sum over n of e^(−i(n+1)θ) times the Wold sum of the n-th scattering term. Lean gives 0 to a sum that is not summable. `SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_scattering` proves summability under its hypotheses."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.scatterTerm",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “The log-gap half-strip and the Wold profile” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "(1 − ε)/(√2 ε) times the strip operator of the measure with density g, applied to the n-th power of 1/(√2 ε) times the strip operator of the mixture at the seed. The definition does not exclude ε = 0, where Lean sets the quotients to 0; `SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_scattering` assumes ε in (0,1)."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.gapSeed",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “The log-gap half-strip and the Wold profile” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The L² class on the strip of the function √2 e^(−s/2) where s > 0 and x + e^(−s) < 1, and 0 elsewhere."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.woldSum",
+      "discipline": "stat-ml",
+      "canonical_reference": "Sz.-Nagy and Foias, Harmonic Analysis of Operators on Hilbert Space, North-Holland (Wold decomposition); then the section “The log-gap half-strip and the Wold profile” of Challenge.lean",
+      "restrictions": [
+        "the pointwise sum is the Wold transform of h where the family of its terms is summable, and it is 0 where the family is not summable"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "The unconditional sum over r of e^(irθ) times the r-th Wold coefficient of h at one angle θ. Lean gives 0 where the family is not summable. For a general h in L² the Wold transform is an L² boundary value on the circle, which this sum need not give. The entry limits no result: `SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_scattering` proves that the coefficient norms are summable for the seed and for the scattering terms.",
+      "conventions": [
+        "the pointwise sum is the Wold transform of h where the family of its terms is summable, and it is 0 where the family is not summable"
+      ],
+      "restriction_excerpts": [
+        "It is an unconditional sum, and Lean gives\nit the value `0` if the family is not summable."
+      ]
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.superForm",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “The log-gap half-strip and the Wold profile” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The circle form with parameter R = √2 ε and with weight the 2d-th power of the norm of the Wold profile of a, ε and g at the angle θ. The definition assumes nothing about d, a, ε or g. For ε < 0 the parameter is negative, and the polynomial is evaluated at points of absolute value √2 |ε|. `SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_variance_law` assumes that a and ε lie in (0,1)."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.circleForm",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “The log-gap half-strip and the Wold profile” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "1/(2π) times the integral over θ from −π to π of the squared absolute value of P at the point R e^(iθ), times w(θ). The definition assumes nothing about the real number R. The points have absolute value |R|, so R is the radius of their circle when R > 0. The definition does not ask that w is continuous or nonnegative. The interval integral is 0 when the integrand is not integrable."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.dimConst",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “The log-gap half-strip and the Wold profile” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "d^(d/2) / (4π)^((d−1)/2) with real powers and real subtraction. The definition does not exclude d = 0; `SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_variance_law` assumes d nonzero."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the section “The log-gap half-strip and the Wold profile” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The circle form of radius √2 whose weight is the inverse of the d-th power of 3 − 2√2 cos θ. The base is at least 3 − 2√2 for every θ, which is above 0."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.hsInner",
+      "discipline": "stat-ml",
+      "canonical_reference": "Reed and Simon, Methods of Modern Mathematical Physics I: Functional Analysis, Academic Press (Hilbert–Schmidt operators); then the section “The random partition tree and the forest operators” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A quarter of the difference of the squared Hilbert–Schmidt norms of S + T and S − T, each turned into a real number first. An infinite norm would count as 0. The definition does not assume that the norms are finite; `SpectralPhaseTransitionGeneralizedHermiteLaw.forest_operator_setup` proves that for shift combinations of forest operators."
+    },
+    {
+      "decl": "SpectralPhaseTransitionGeneralizedHermiteLaw.legendrePoly",
+      "discipline": "stat-ml",
+      "canonical_reference": "Szegő, Orthogonal Polynomials, American Mathematical Society Colloquium Publications 23 (Legendre polynomials, Rodrigues' formula); then the section “The log-gap half-strip and the Wold profile” of Challenge.lean",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The n-th derivative of (X² − 1)^n divided by 2^n n factorial, a real polynomial."
+    }
+  ]
+}

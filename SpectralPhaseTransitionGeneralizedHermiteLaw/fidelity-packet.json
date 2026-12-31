@@ -1,0 +1,1469 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.IsMixMinimizer",
+      "type": "(Polynomial ℝ → ℝ) → Polynomial ℝ → ℕ → Polynomial ℝ → Prop",
+      "value": "fun (Q : Polynomial ℝ → ℝ) (H : Polynomial ℝ) (k : ℕ) (q : Polynomial ℝ) =>\n  q ∈ SpectralPhaseTransitionGeneralizedHermiteLaw.admissible k ∧\n    ∀ p ∈ SpectralPhaseTransitionGeneralizedHermiteLaw.admissible k, Q (H * q) ≤ Q (H * p)"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.IsStationary",
+      "type": "MeasureTheory.Measure ℝ → MeasureTheory.Measure ℝ → Prop",
+      "value": "fun (ν μ' : MeasureTheory.Measure ℝ) =>\n  MeasureTheory.IsProbabilityMeasure μ' ∧\n    μ' (Set.Icc 0 1) = 1 ∧\n      MeasureTheory.Measure.map (fun (p : (ℝ × ℝ) × ℝ) => p.1.1 + p.1.2 * p.2)\n          ((SpectralPhaseTransitionGeneralizedHermiteLaw.tiltedLaw ν).prod μ') =\n        μ'",
+      "value_typed": "fun (ν μ' : MeasureTheory.Measure ℝ) =>\n  MeasureTheory.IsProbabilityMeasure μ' ∧\n    (μ' : Set ℝ → ENNReal) (Set.Icc 0 1) = 1 ∧\n      MeasureTheory.Measure.map (fun (p : (ℝ × ℝ) × ℝ) => p.1.1 + p.1.2 * p.2)\n          ((SpectralPhaseTransitionGeneralizedHermiteLaw.tiltedLaw ν).prod μ') =\n        μ'"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.IsUnitDensity",
+      "type": "(ℝ → ℝ) → Prop",
+      "value": "fun (g : ℝ → ℝ) =>\n  MeasureTheory.Integrable g SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure ∧\n    (∀ᵐ (v : ℝ) ∂SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure, 0 ≤ g v) ∧\n      ∫ (v : ℝ), g v ∂SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure = 1"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.IsWhiteNoise",
+      "type": "{E : Type u} →\n  [inst : NormedAddCommGroup E] →\n    [InnerProductSpace ℝ E] → {Ω : Type v} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (E → Ω → ℝ) → Prop",
+      "value": "fun {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {Ω : Type v} [MeasurableSpace Ω]\n    (P : MeasureTheory.Measure Ω) (W : E → Ω → ℝ) =>\n  (∀ (h : E), ProbabilityTheory.HasLaw (W h) (ProbabilityTheory.gaussianReal 0 (‖h‖₊ ^ 2)) P) ∧\n    ∀ (a b : ℝ) (h h' : E), W (a • h + b • h') =ᵐ[P] fun (ω : Ω) => a * W h ω + b * W h' ω"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.acMass",
+      "type": "MeasureTheory.Measure ℝ → ENNReal",
+      "value": "fun (ν : MeasureTheory.Measure ℝ) => ∫⁻ (v : ℝ), ν.rnDeriv MeasureTheory.volume v"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.admissible",
+      "type": "ℕ → Set (Polynomial ℝ)",
+      "value": "fun (k : ℕ) => {q : Polynomial ℝ | q.natDegree ≤ k ∧ Polynomial.eval 1 q = 1}"
+    },
+    {
+      "equations": [
+        {
+          "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm.eq_1",
+          "statement": "∀ (d : ℕ), SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm d = SpectralPhaseTransitionGeneralizedHermiteLaw.circleForm √2 fun (θ : ℝ) => ((3 - 2 * √2 * Real.cos θ) ^ d)⁻¹"
+        }
+      ],
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm",
+      "type": "ℕ → Polynomial ℝ → ℝ",
+      "value": "fun (d : ℕ) =>\n  SpectralPhaseTransitionGeneralizedHermiteLaw.circleForm √2 fun (θ : ℝ) => ((3 - 2 * √2 * Real.cos θ) ^ d)⁻¹"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.branchValue",
+      "type": "ℝ → (ℝ → ℂ) → ℝ → ℝ → ℂ",
+      "value": "fun (t : ℝ) (h : ℝ → ℂ) (x v : ℝ) =>\n  (if x < v then ↑v ^ (-(1 / 2) + Complex.I * ↑t) * h (x / v) else 0) +\n    if v < x then ↑(1 - v) ^ (-(1 / 2) + Complex.I * ↑t) * h ((x - v) / (1 - v)) else 0",
+      "value_typed": "fun (t : ℝ) (h : ℝ → ℂ) (x v : ℝ) =>\n  (if x < v then (↑v : ℂ) ^ (-(1 / 2) + Complex.I * (↑t : ℂ)) * h (x / v) else 0) +\n    if v < x then (↑(1 - v) : ℂ) ^ (-(1 / 2) + Complex.I * (↑t : ℂ)) * h ((x - v) / (1 - v)) else 0"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.circleForm",
+      "type": "ℝ → (ℝ → ℝ) → Polynomial ℝ → ℝ",
+      "value": "fun (R : ℝ) (w : ℝ → ℝ) (P : Polynomial ℝ) =>\n  (2 * Real.pi)⁻¹ * ∫ (θ : ℝ) in -Real.pi..Real.pi, ‖(Polynomial.aeval (↑R * Complex.exp (↑θ * Complex.I))) P‖ ^ 2 * w θ",
+      "value_typed": "fun (R : ℝ) (w : ℝ → ℝ) (P : Polynomial ℝ) =>\n  (2 * Real.pi)⁻¹ *\n    ∫ (θ : ℝ) in -Real.pi..Real.pi,\n      ‖(Polynomial.aeval ((↑R : ℂ) * Complex.exp ((↑θ : ℂ) * Complex.I)) : Polynomial ℝ → ℂ) P‖ ^ 2 * w θ"
+    },
+    {
+      "equations": [
+        {
+          "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.classOf.eq_1",
+          "statement": "∀ {X : Type u} [inst : MeasurableSpace X] {F : Type v} [inst_1 : NormedAddCommGroup F] (μ : MeasureTheory.Measure X) (f : X → F), SpectralPhaseTransitionGeneralizedHermiteLaw.classOf μ f = if h : MeasureTheory.MemLp f 2 μ then MeasureTheory.MemLp.toLp f h else 0"
+        }
+      ],
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.classOf",
+      "type": "{X : Type u} →\n  [inst : MeasurableSpace X] →\n    {F : Type v} → [inst_1 : NormedAddCommGroup F] → (μ : MeasureTheory.Measure X) → (X → F) → ↥(MeasureTheory.Lp F 2 μ)",
+      "value": "fun {X : Type u} [MeasurableSpace X] {F : Type v} [NormedAddCommGroup F] (μ : MeasureTheory.Measure X) (f : X → F) =>\n  if h : MeasureTheory.MemLp f 2 μ then MeasureTheory.MemLp.toLp f h else 0"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.clmOf",
+      "type": "(𝕜 : Type u) →\n  [inst : RCLike 𝕜] →\n    {E : Type v} → [inst_1 : NormedAddCommGroup E] → [inst_2 : InnerProductSpace 𝕜 E] → (E → E) → E →L[𝕜] E",
+      "value": "fun (𝕜 : Type u) [RCLike 𝕜] {E : Type v} [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] (F : E → E) =>\n  if h : ∃ (T : E →L[𝕜] E), ∀ (x : E), T x = F x then h.choose else 0",
+      "value_typed": "fun (𝕜 : Type u) [RCLike 𝕜] {E : Type v} [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] (F : E → E) =>\n  if h : ∃ (T : E →L[𝕜] E), ∀ (x : E), (T : E → E) x = F x then h.choose else 0"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.covMatrix",
+      "type": "(d : ℕ) → [NeZero d] → MeasureTheory.Measure ℝ → Matrix (Fin d) (Fin d) ℝ",
+      "value": "fun (d : ℕ) [NeZero d] (ν : MeasureTheory.Measure ℝ) =>\n  Matrix.of fun (i j : Fin d) =>\n    ProbabilityTheory.covariance (fun (p : (ℝ × ℝ) × Fin d) => if p.2 = i then -Real.log p.1.2 else 0)\n      (fun (p : (ℝ × ℝ) × Fin d) => if p.2 = j then -Real.log p.1.2 else 0)\n      ((SpectralPhaseTransitionGeneralizedHermiteLaw.tiltedLaw ν).prod (ProbabilityTheory.uniformOn Set.univ))",
+      "value_typed": "fun (d : ℕ) [NeZero d] (ν : MeasureTheory.Measure ℝ) =>\n  (Matrix.of : (Fin d → Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ) fun (i j : Fin d) =>\n    ProbabilityTheory.covariance (fun (p : (ℝ × ℝ) × Fin d) => if p.2 = i then -Real.log p.1.2 else 0)\n      (fun (p : (ℝ × ℝ) × Fin d) => if p.2 = j then -Real.log p.1.2 else 0)\n      ((SpectralPhaseTransitionGeneralizedHermiteLaw.tiltedLaw ν).prod (ProbabilityTheory.uniformOn Set.univ))"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.criticalWeight",
+      "type": "ℝ → (ℝ → ℝ) → ℝ",
+      "value": "fun (a : ℝ) (g : ℝ → ℝ) =>\n  SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor\n      (SpectralPhaseTransitionGeneralizedHermiteLaw.densityLaw g) /\n    (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor\n            (SpectralPhaseTransitionGeneralizedHermiteLaw.densityLaw g) +\n          √2 -\n        √a -\n      √(1 - a))"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.cube",
+      "type": "(d : ℕ) → MeasureTheory.Measure (Fin d → ℝ)",
+      "value": "fun (d : ℕ) => MeasureTheory.Measure.pi fun (x : Fin d) => SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.cutBox",
+      "type": "{d : ℕ} → Bool → Fin d × ℝ → (Fin d → ℝ) × (Fin d → ℝ) → (Fin d → ℝ) × (Fin d → ℝ)",
+      "value": "fun {d : ℕ} (side : Bool) (c : Fin d × ℝ) (B : (Fin d → ℝ) × (Fin d → ℝ)) =>\n  if side = true then (Function.update B.1 c.1 (B.1 c.1 + c.2 * (B.2 c.1 - B.1 c.1)), B.2)\n  else (B.1, Function.update B.2 c.1 (B.1 c.1 + c.2 * (B.2 c.1 - B.1 c.1)))"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.densityLaw",
+      "type": "(ℝ → ℝ) → MeasureTheory.Measure ℝ",
+      "value": "fun (g : ℝ → ℝ) =>\n  SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure.withDensity fun (v : ℝ) => ENNReal.ofReal (g v)"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.densitySq",
+      "type": "MeasureTheory.Measure ℝ → ℝ",
+      "value": "fun (ν : MeasureTheory.Measure ℝ) =>\n  ∫ (x : ℝ),\n    SpectralPhaseTransitionGeneralizedHermiteLaw.statDensity ν x ^\n      2 ∂SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar",
+      "type": "(d : ℕ) → [NeZero d] → (ν : MeasureTheory.Measure ℝ) → [MeasureTheory.IsProbabilityMeasure ν] → ℕ → ℕ → Polynomial ℝ → ℝ",
+      "value": "fun (d : ℕ) [NeZero d] (ν : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure ν] (D k : ℕ)\n    (H : Polynomial ℝ) =>\n  SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar d ν D) H k"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.dimConst",
+      "type": "ℕ → ℝ",
+      "value": "fun (d : ℕ) => ↑d ^ (↑d / 2) / (4 * Real.pi) ^ ((↑d - 1) / 2)",
+      "value_typed": "fun (d : ℕ) => (↑d : ℝ) ^ ((↑d : ℝ) / 2) / (4 * Real.pi) ^ (((↑d : ℝ) - 1) / 2)"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.essRadius",
+      "type": "{E : Type u} → [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℂ E] → (E →L[ℂ] E) → ENNReal",
+      "value": "fun {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E] (T : E →L[ℂ] E) =>\n  ⨆ z ∈ SpectralPhaseTransitionGeneralizedHermiteLaw.essSpectrum T, ↑‖z‖₊",
+      "value_typed": "fun {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E] (T : E →L[ℂ] E) =>\n  ⨆ z ∈ SpectralPhaseTransitionGeneralizedHermiteLaw.essSpectrum T, (↑‖z‖₊ : ENNReal)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.essSpectrum.eq_1",
+          "statement": "∀ {E : Type u} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] (T : E →L[ℂ] E), SpectralPhaseTransitionGeneralizedHermiteLaw.essSpectrum T = {z : ℂ | ¬∃ (S : E →L[ℂ] E), IsCompactOperator (⇑(S * (z • 1 - T) - 1) : E → E) ∧ IsCompactOperator (⇑((z • 1 - T) * S - 1) : E → E)}"
+        }
+      ],
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.essSpectrum",
+      "type": "{E : Type u} → [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℂ E] → (E →L[ℂ] E) → Set ℂ",
+      "value": "fun {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E] (T : E →L[ℂ] E) =>\n  {z : ℂ | ¬∃ (S : E →L[ℂ] E), IsCompactOperator ⇑(S * (z • 1 - T) - 1) ∧ IsCompactOperator ⇑((z • 1 - T) * S - 1)}",
+      "value_typed": "fun {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E] (T : E →L[ℂ] E) =>\n  {z : ℂ |\n    ¬∃ (S : E →L[ℂ] E),\n        IsCompactOperator (⇑(S * (z • 1 - T) - 1) : E → E) ∧ IsCompactOperator (⇑((z • 1 - T) * S - 1) : E → E)}"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp",
+      "type": "(d : ℕ) →\n  [NeZero d] →\n    (ν : MeasureTheory.Measure ℝ) →\n      [MeasureTheory.IsProbabilityMeasure ν] →\n        ℕ →\n          ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d)) →L[ℝ]\n            ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d))",
+      "value": "fun (d : ℕ) [NeZero d] (ν : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure ν] (D : ℕ) =>\n  SpectralPhaseTransitionGeneralizedHermiteLaw.clmOf ℝ\n    fun (h : ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d))) =>\n    ∫ (ω : List Bool → Fin d × ℝ),\n      (SpectralPhaseTransitionGeneralizedHermiteLaw.leafProj ω D)\n        h ∂SpectralPhaseTransitionGeneralizedHermiteLaw.treeLaw d ν",
+      "value_typed": "fun (d : ℕ) [NeZero d] (ν : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure ν] (D : ℕ) =>\n  SpectralPhaseTransitionGeneralizedHermiteLaw.clmOf ℝ\n    fun (h : ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d))) =>\n    ∫ (ω : List Bool → Fin d × ℝ),\n      (SpectralPhaseTransitionGeneralizedHermiteLaw.leafProj ω D :\n          ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d)) →\n            ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d)))\n        h ∂SpectralPhaseTransitionGeneralizedHermiteLaw.treeLaw d ν"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar",
+      "type": "(d : ℕ) → [NeZero d] → (ν : MeasureTheory.Measure ℝ) → [MeasureTheory.IsProbabilityMeasure ν] → ℕ → Polynomial ℝ → ℝ",
+      "value": "fun (d : ℕ) [NeZero d] (ν : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure ν] (D : ℕ)\n    (P : Polynomial ℝ) =>\n  (SpectralPhaseTransitionGeneralizedHermiteLaw.hsNormSq\n      (SpectralPhaseTransitionGeneralizedHermiteLaw.shiftComb d ν D P)).toReal"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.gapConst",
+      "type": "MeasureTheory.Measure ℝ → ℝ",
+      "value": "fun (ν : MeasureTheory.Measure ℝ) =>\n  SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν ^ 2 *\n      SpectralPhaseTransitionGeneralizedHermiteLaw.meanLog ν ^ 2 /\n    (2 * SpectralPhaseTransitionGeneralizedHermiteLaw.varLog ν *\n      (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν - 1) ^ 2)"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.gapSeed",
+      "type": "↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)",
+      "value": "SpectralPhaseTransitionGeneralizedHermiteLaw.classOf SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure\n  fun (p : ℝ × ℝ) => if 0 < p.2 ∧ p.1 + Real.exp (-p.2) < 1 then ↑(√2 * Real.exp (-p.2 / 2)) else 0",
+      "value_typed": "SpectralPhaseTransitionGeneralizedHermiteLaw.classOf SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure\n  fun (p : ℝ × ℝ) => if 0 < p.2 ∧ p.1 + Real.exp (-p.2) < 1 then (↑(√2 * Real.exp (-p.2 / 2)) : ℂ) else 0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite",
+      "type": "ℕ → ℕ → Polynomial ℝ",
+      "value": "fun (k m : ℕ) =>\n  if k % 2 = 0 then\n    Polynomial.C ((-2) ^ (k / 2) * ↑(k / 2).factorial) *\n      (SpectralPhaseTransitionGeneralizedHermiteLaw.laguerre (k / 2) (↑m - 1 / 2)).comp\n        (Polynomial.C (1 / 2) * Polynomial.X ^ 2)\n  else\n    Polynomial.C ((-2) ^ (k / 2) * ↑(k / 2).factorial) * Polynomial.X *\n      (SpectralPhaseTransitionGeneralizedHermiteLaw.laguerre (k / 2) (↑m + 1 / 2)).comp\n        (Polynomial.C (1 / 2) * Polynomial.X ^ 2)",
+      "value_typed": "fun (k m : ℕ) =>\n  if k % 2 = 0 then\n    (Polynomial.C : ℝ → Polynomial ℝ) ((-2) ^ (k / 2) * (↑(k / 2).factorial : ℝ)) *\n      (SpectralPhaseTransitionGeneralizedHermiteLaw.laguerre (k / 2) ((↑m : ℝ) - 1 / 2)).comp\n        ((Polynomial.C : ℝ → Polynomial ℝ) (1 / 2) * Polynomial.X ^ 2)\n  else\n    (Polynomial.C : ℝ → Polynomial ℝ) ((-2) ^ (k / 2) * (↑(k / 2).factorial : ℝ)) * Polynomial.X *\n      (SpectralPhaseTransitionGeneralizedHermiteLaw.laguerre (k / 2) ((↑m : ℝ) + 1 / 2)).comp\n        ((Polynomial.C : ℝ → Polynomial ℝ) (1 / 2) * Polynomial.X ^ 2)"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor",
+      "type": "MeasureTheory.Measure ℝ → ℝ",
+      "value": "fun (ν : MeasureTheory.Measure ℝ) => ∫ (v : ℝ), √v + √(1 - v) ∂ν"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (k m : ℕ) => 2 ^ (k + m) / √Real.pi * ↑(k / 2).factorial * Real.Gamma (↑((k + 1) / 2) + ↑m + 1 / 2)",
+      "value_typed": "fun (k m : ℕ) =>\n  2 ^ (k + m) / √Real.pi * (↑(k / 2).factorial : ℝ) * Real.Gamma ((↑((k + 1) / 2) : ℝ) + (↑m : ℝ) + 1 / 2)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.hsInner.eq_1",
+          "statement": "∀ {E : Type u} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (S T : E →L[ℝ] E), SpectralPhaseTransitionGeneralizedHermiteLaw.hsInner S T = ((SpectralPhaseTransitionGeneralizedHermiteLaw.hsNormSq (S + T)).toReal - (SpectralPhaseTransitionGeneralizedHermiteLaw.hsNormSq (S - T)).toReal) / 4"
+        }
+      ],
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.hsInner",
+      "type": "{E : Type u} → [inst : NormedAddCommGroup E] → [inst_1 : InnerProductSpace ℝ E] → (E →L[ℝ] E) → (E →L[ℝ] E) → ℝ",
+      "value": "fun {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (S T : E →L[ℝ] E) =>\n  ((SpectralPhaseTransitionGeneralizedHermiteLaw.hsNormSq (S + T)).toReal -\n      (SpectralPhaseTransitionGeneralizedHermiteLaw.hsNormSq (S - T)).toReal) /\n    4"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.hsNormSq",
+      "type": "{E : Type u} → [inst : NormedAddCommGroup E] → [inst_1 : InnerProductSpace ℝ E] → (E →L[ℝ] E) → ENNReal",
+      "value": "fun {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (T : E →L[ℝ] E) =>\n  ⨆ (s : Finset E), ⨆ (_ : Orthonormal ℝ fun (e : ↥s) => ↑e), ∑ e ∈ s, ‖T e‖ₑ ^ 2",
+      "value_typed": "fun {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (T : E →L[ℝ] E) =>\n  ⨆ (s : Finset E), ⨆ (_ : Orthonormal ℝ fun (e : ↥s) => (↑e : E)), ∑ e ∈ s, ‖(T : E → E) e‖ₑ ^ 2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.laguerre",
+      "type": "ℕ → ℝ → Polynomial ℝ",
+      "value": "fun (r : ℕ) (α : ℝ) =>\n  ∑ s ∈ Finset.range (r + 1),\n    Polynomial.C ((-1) ^ s * SpectralPhaseTransitionGeneralizedHermiteLaw.realChoose (↑r + α) (r - s) / ↑s.factorial) *\n      Polynomial.X ^ s",
+      "value_typed": "fun (r : ℕ) (α : ℝ) =>\n  ∑ s ∈ Finset.range (r + 1),\n    (Polynomial.C : ℝ → Polynomial ℝ)\n        ((-1) ^ s * SpectralPhaseTransitionGeneralizedHermiteLaw.realChoose ((↑r : ℝ) + α) (r - s) /\n          (↑s.factorial : ℝ)) *\n      Polynomial.X ^ s"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.leadValue",
+      "type": "ℝ → Polynomial ℝ → ℝ",
+      "value": "fun (A : ℝ) (H : Polynomial ℝ) =>\n  (1 - A) ^ Polynomial.rootMultiplicity A H *\n      Polynomial.eval A ((⇑Polynomial.derivative)^[Polynomial.rootMultiplicity A H] H) /\n    ↑(Polynomial.rootMultiplicity A H).factorial",
+      "value_typed": "fun (A : ℝ) (H : Polynomial ℝ) =>\n  (1 - A) ^ Polynomial.rootMultiplicity A H *\n      Polynomial.eval A ((⇑Polynomial.derivative : Polynomial ℝ → Polynomial ℝ)^[Polynomial.rootMultiplicity A H] H) /\n    (↑(Polynomial.rootMultiplicity A H).factorial : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.leaf",
+      "type": "{d : ℕ} → (List Bool → Fin d × ℝ) → List Bool → Set (Fin d → ℝ)",
+      "value": "fun {d : ℕ} (ω : List Bool → Fin d × ℝ) (w : List Bool) =>\n  Set.univ.pi fun (j : Fin d) =>\n    Set.Ioo ((SpectralPhaseTransitionGeneralizedHermiteLaw.nodeBox ω w).1 j)\n      ((SpectralPhaseTransitionGeneralizedHermiteLaw.nodeBox ω w).2 j)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.leafConstant.eq_1",
+          "statement": "∀ {d : ℕ} (ω : List Bool → Fin d × ℝ) (D : ℕ), SpectralPhaseTransitionGeneralizedHermiteLaw.leafConstant ω D = {f : ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d)) | ∀ (w : List Bool), w.length = D → ∃ (c : ℝ), ∀ᵐ (x : Fin d → ℝ) ∂SpectralPhaseTransitionGeneralizedHermiteLaw.cube d, x ∈ SpectralPhaseTransitionGeneralizedHermiteLaw.leaf ω w → (↑(↑f : (Fin d → ℝ) →ₘ[SpectralPhaseTransitionGeneralizedHermiteLaw.cube d] ℝ) : (Fin d → ℝ) → ℝ) x = c}"
+        }
+      ],
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.leafConstant",
+      "type": "{d : ℕ} →\n  (List Bool → Fin d × ℝ) → ℕ → Set ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d))",
+      "value": "fun {d : ℕ} (ω : List Bool → Fin d × ℝ) (D : ℕ) =>\n  {f : ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d)) |\n    ∀ (w : List Bool),\n      w.length = D →\n        ∃ (c : ℝ),\n          ∀ᵐ (x : Fin d → ℝ) ∂SpectralPhaseTransitionGeneralizedHermiteLaw.cube d,\n            x ∈ SpectralPhaseTransitionGeneralizedHermiteLaw.leaf ω w → ↑↑f x = c}",
+      "value_typed": "fun {d : ℕ} (ω : List Bool → Fin d × ℝ) (D : ℕ) =>\n  {f : ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d)) |\n    ∀ (w : List Bool),\n      w.length = D →\n        ∃ (c : ℝ),\n          ∀ᵐ (x : Fin d → ℝ) ∂SpectralPhaseTransitionGeneralizedHermiteLaw.cube d,\n            x ∈ SpectralPhaseTransitionGeneralizedHermiteLaw.leaf ω w →\n              (↑(↑f : (Fin d → ℝ) →ₘ[SpectralPhaseTransitionGeneralizedHermiteLaw.cube d] ℝ) : (Fin d → ℝ) → ℝ) x = c}"
+    },
+    {
+      "equations": [
+        {
+          "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.leafProj.eq_1",
+          "statement": "∀ {d : ℕ} (ω : List Bool → Fin d × ℝ) (D : ℕ), SpectralPhaseTransitionGeneralizedHermiteLaw.leafProj ω D = (Submodule.span ℝ (SpectralPhaseTransitionGeneralizedHermiteLaw.leafConstant ω D)).topologicalClosure.starProjection"
+        }
+      ],
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.leafProj",
+      "type": "{d : ℕ} →\n  (List Bool → Fin d × ℝ) →\n    ℕ →\n      ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d)) →L[ℝ]\n        ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d))",
+      "value": "fun {d : ℕ} (ω : List Bool → Fin d × ℝ) (D : ℕ) =>\n  (Submodule.span ℝ (SpectralPhaseTransitionGeneralizedHermiteLaw.leafConstant ω D)).topologicalClosure.starProjection"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.legendrePoly",
+      "type": "ℕ → Polynomial ℝ",
+      "value": "fun (n : ℕ) => Polynomial.C (2 ^ n * ↑n.factorial)⁻¹ * (⇑Polynomial.derivative)^[n] ((Polynomial.X ^ 2 - 1) ^ n)",
+      "value_typed": "fun (n : ℕ) =>\n  (Polynomial.C : ℝ → Polynomial ℝ) (2 ^ n * (↑n.factorial : ℝ))⁻¹ *\n    (⇑Polynomial.derivative : Polynomial ℝ → Polynomial ℝ)^[n] ((Polynomial.X ^ 2 - 1) ^ n)"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.limitCoeff",
+      "type": "MeasureTheory.Measure ℝ → ℕ → ℕ → ℕ → ℝ",
+      "value": "fun (ν : MeasureTheory.Measure ℝ) (k m j : ℕ) =>\n  if j % 2 = k % 2 then\n    (-1) ^ ((k - j) / 2) * SpectralPhaseTransitionGeneralizedHermiteLaw.gapConst ν ^ ((k - j) / 2) *\n      (SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite k m).coeff j\n  else 0",
+      "value_typed": "fun (ν : MeasureTheory.Measure ℝ) (k m j : ℕ) =>\n  if j % 2 = k % 2 then\n    (-1) ^ ((k - j) / 2) * SpectralPhaseTransitionGeneralizedHermiteLaw.gapConst ν ^ ((k - j) / 2) *\n      ((SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite k m).coeff : ℕ → ℝ) j\n  else 0"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.meanLog",
+      "type": "MeasureTheory.Measure ℝ → ℝ",
+      "value": "fun (ν : MeasureTheory.Measure ℝ) =>\n  ∫ (p : ℝ × ℝ), -Real.log p.2 ∂SpectralPhaseTransitionGeneralizedHermiteLaw.tiltedLaw ν"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.mirrorLaw",
+      "type": "ℝ → MeasureTheory.Measure ℝ",
+      "value": "fun (a : ℝ) => 2⁻¹ • (MeasureTheory.Measure.dirac a + MeasureTheory.Measure.dirac (1 - a))"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.mixLaw",
+      "type": "ℝ → MeasureTheory.Measure ℝ → (ℝ → ℝ) → MeasureTheory.Measure ℝ",
+      "value": "fun (ε : ℝ) (κ : MeasureTheory.Measure ℝ) (g : ℝ → ℝ) =>\n  ENNReal.ofReal ε • κ + ENNReal.ofReal (1 - ε) • SpectralPhaseTransitionGeneralizedHermiteLaw.densityLaw g"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin",
+      "type": "(Polynomial ℝ → ℝ) → Polynomial ℝ → ℕ → ℝ",
+      "value": "fun (Q : Polynomial ℝ → ℝ) (H : Polynomial ℝ) (k : ℕ) =>\n  sInf ((fun (q : Polynomial ℝ) => Q (H * q)) '' SpectralPhaseTransitionGeneralizedHermiteLaw.admissible k)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.nodeBox.eq_1",
+          "statement": "∀ {d : ℕ} (ω : List Bool → Fin d × ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.nodeBox ω [] = (fun (x : Fin d) => 0, fun (x : Fin d) => 1)"
+        },
+        {
+          "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.nodeBox.eq_2",
+          "statement": "∀ {d : ℕ} (ω : List Bool → Fin d × ℝ) (b : Bool) (w : List Bool), SpectralPhaseTransitionGeneralizedHermiteLaw.nodeBox ω (b :: w) = SpectralPhaseTransitionGeneralizedHermiteLaw.cutBox b (ω w) (SpectralPhaseTransitionGeneralizedHermiteLaw.nodeBox ω w)"
+        }
+      ],
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.nodeBox",
+      "type": "{d : ℕ} → (List Bool → Fin d × ℝ) → List Bool → (Fin d → ℝ) × (Fin d → ℝ)",
+      "value": "fun {d : ℕ} (ω : List Bool → Fin d × ℝ) (x : List Bool) =>\n  List.brecOn x (SpectralPhaseTransitionGeneralizedHermiteLaw.nodeBox._f ω)"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.nodeLaw",
+      "type": "(d : ℕ) → [NeZero d] → MeasureTheory.Measure ℝ → MeasureTheory.Measure (Fin d × ℝ)",
+      "value": "fun (d : ℕ) [NeZero d] (ν : MeasureTheory.Measure ℝ) => (ProbabilityTheory.uniformOn Set.univ).prod ν"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.realChoose",
+      "type": "ℝ → ℕ → ℝ",
+      "value": "fun (x : ℝ) (n : ℕ) => (∏ i ∈ Finset.range n, (x - ↑i)) / ↑n.factorial",
+      "value_typed": "fun (x : ℝ) (n : ℕ) => (∏ i ∈ Finset.range n, (x - (↑i : ℝ))) / (↑n.factorial : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.rootFactor",
+      "type": "ℝ → Polynomial ℝ",
+      "value": "fun (A : ℝ) => Polynomial.C (1 - A)⁻¹ * (Polynomial.X - Polynomial.C A)",
+      "value_typed": "fun (A : ℝ) => (Polynomial.C : ℝ → Polynomial ℝ) (1 - A)⁻¹ * (Polynomial.X - (Polynomial.C : ℝ → Polynomial ℝ) A)"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.scatterTerm",
+      "type": "ℝ → ℝ → (ℝ → ℝ) → ℕ → ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)",
+      "value": "fun (a ε : ℝ) (g : ℝ → ℝ) (n : ℕ) =>\n  (↑((1 - ε) / (√2 * ε)) •\n      SpectralPhaseTransitionGeneralizedHermiteLaw.stripOp (SpectralPhaseTransitionGeneralizedHermiteLaw.densityLaw g))\n    (((↑(√2 * ε)⁻¹ •\n          SpectralPhaseTransitionGeneralizedHermiteLaw.stripOp\n            (SpectralPhaseTransitionGeneralizedHermiteLaw.mixLaw ε (MeasureTheory.Measure.dirac a) g)) ^\n        n)\n      SpectralPhaseTransitionGeneralizedHermiteLaw.gapSeed)",
+      "value_typed": "fun (a ε : ℝ) (g : ℝ → ℝ) (n : ℕ) =>\n  ((↑((1 - ε) / (√2 * ε)) : ℂ) •\n        SpectralPhaseTransitionGeneralizedHermiteLaw.stripOp\n          (SpectralPhaseTransitionGeneralizedHermiteLaw.densityLaw g) :\n      ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) →\n        ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure))\n    ((((↑(√2 * ε)⁻¹ : ℂ) •\n            SpectralPhaseTransitionGeneralizedHermiteLaw.stripOp\n              (SpectralPhaseTransitionGeneralizedHermiteLaw.mixLaw ε (MeasureTheory.Measure.dirac a) g)) ^\n          n :\n        ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) →\n          ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure))\n      SpectralPhaseTransitionGeneralizedHermiteLaw.gapSeed)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.shiftComb.eq_1",
+          "statement": "∀ (d : ℕ) [inst : NeZero d] (ν : MeasureTheory.Measure ℝ) [inst_1 : MeasureTheory.IsProbabilityMeasure ν] (D : ℕ) (P : Polynomial ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.shiftComb d ν D P = ∑ j ∈ Finset.range (P.natDegree + 1), (P.coeff : ℕ → ℝ) j • SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp d ν (D + j)"
+        }
+      ],
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.shiftComb",
+      "type": "(d : ℕ) →\n  [NeZero d] →\n    (ν : MeasureTheory.Measure ℝ) →\n      [MeasureTheory.IsProbabilityMeasure ν] →\n        ℕ →\n          Polynomial ℝ →\n            ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d)) →L[ℝ]\n              ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d))",
+      "value": "fun (d : ℕ) [NeZero d] (ν : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure ν] (D : ℕ)\n    (P : Polynomial ℝ) =>\n  ∑ j ∈ Finset.range (P.natDegree + 1), P.coeff j • SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp d ν (D + j)",
+      "value_typed": "fun (d : ℕ) [NeZero d] (ν : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure ν] (D : ℕ)\n    (P : Polynomial ℝ) =>\n  ∑ j ∈ Finset.range (P.natDegree + 1),\n    (P.coeff : ℕ → ℝ) j • SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp d ν (D + j)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV.eq_1",
+          "statement": "∀ (a : ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV a = (↑(√2)⁻¹ : ℂ) • SpectralPhaseTransitionGeneralizedHermiteLaw.stripOp (MeasureTheory.Measure.dirac a)"
+        }
+      ],
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV",
+      "type": "ℝ →\n  ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) →L[ℂ]\n    ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)",
+      "value": "fun (a : ℝ) => ↑(√2)⁻¹ • SpectralPhaseTransitionGeneralizedHermiteLaw.stripOp (MeasureTheory.Measure.dirac a)",
+      "value_typed": "fun (a : ℝ) => (↑(√2)⁻¹ : ℂ) • SpectralPhaseTransitionGeneralizedHermiteLaw.stripOp (MeasureTheory.Measure.dirac a)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius.eq_1",
+          "statement": "∀ (ν : MeasureTheory.Measure ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν = spectralRadius ℂ (SpectralPhaseTransitionGeneralizedHermiteLaw.transferOp 0 (ν.singularPart MeasureTheory.volume))"
+        }
+      ],
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius",
+      "type": "MeasureTheory.Measure ℝ → ENNReal",
+      "value": "fun (ν : MeasureTheory.Measure ℝ) =>\n  spectralRadius ℂ (SpectralPhaseTransitionGeneralizedHermiteLaw.transferOp 0 (ν.singularPart MeasureTheory.volume))"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.statDensity",
+      "type": "MeasureTheory.Measure ℝ → ℝ → ℝ",
+      "value": "fun (ν : MeasureTheory.Measure ℝ) (x : ℝ) =>\n  ((SpectralPhaseTransitionGeneralizedHermiteLaw.stationaryLaw ν).rnDeriv MeasureTheory.volume x).toReal"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.stationaryLaw",
+      "type": "MeasureTheory.Measure ℝ → MeasureTheory.Measure ℝ",
+      "value": "fun (ν : MeasureTheory.Measure ℝ) =>\n  if h : ∃ (μ' : MeasureTheory.Measure ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.IsStationary ν μ' then h.choose\n  else 0"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure",
+      "type": "MeasureTheory.Measure (ℝ × ℝ)",
+      "value": "SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure.prod MeasureTheory.volume"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.stripOp",
+      "type": "MeasureTheory.Measure ℝ →\n  ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) →L[ℂ]\n    ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)",
+      "value": "fun (m : MeasureTheory.Measure ℝ) =>\n  SpectralPhaseTransitionGeneralizedHermiteLaw.clmOf ℂ\n    fun (g : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)) =>\n    SpectralPhaseTransitionGeneralizedHermiteLaw.classOf SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure\n      fun (p : ℝ × ℝ) => ∫ (v : ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.stripValue (↑↑g) p v ∂m",
+      "value_typed": "fun (m : MeasureTheory.Measure ℝ) =>\n  SpectralPhaseTransitionGeneralizedHermiteLaw.clmOf ℂ\n    fun (g : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)) =>\n    SpectralPhaseTransitionGeneralizedHermiteLaw.classOf SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure\n      fun (p : ℝ × ℝ) =>\n      ∫ (v : ℝ),\n        SpectralPhaseTransitionGeneralizedHermiteLaw.stripValue\n          (↑(↑g : ℝ × ℝ →ₘ[SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure] ℂ) : ℝ × ℝ → ℂ) p v ∂m"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.stripValue",
+      "type": "(ℝ × ℝ → ℂ) → ℝ × ℝ → ℝ → ℂ",
+      "value": "fun (g : ℝ × ℝ → ℂ) (p : ℝ × ℝ) (v : ℝ) =>\n  (if p.1 < v then ↑(√v)⁻¹ * g (p.1 / v, p.2 + Real.log v) else 0) +\n    if v < p.1 then ↑(√(1 - v))⁻¹ * g ((p.1 - v) / (1 - v), p.2 + Real.log (1 - v)) else 0",
+      "value_typed": "fun (g : ℝ × ℝ → ℂ) (p : ℝ × ℝ) (v : ℝ) =>\n  (if p.1 < v then (↑(√v)⁻¹ : ℂ) * g (p.1 / v, p.2 + Real.log v) else 0) +\n    if v < p.1 then (↑(√(1 - v))⁻¹ : ℂ) * g ((p.1 - v) / (1 - v), p.2 + Real.log (1 - v)) else 0"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.superForm",
+      "type": "ℕ → ℝ → ℝ → (ℝ → ℝ) → Polynomial ℝ → ℝ",
+      "value": "fun (d : ℕ) (a ε : ℝ) (g : ℝ → ℝ) =>\n  SpectralPhaseTransitionGeneralizedHermiteLaw.circleForm (√2 * ε) fun (θ : ℝ) =>\n    ‖SpectralPhaseTransitionGeneralizedHermiteLaw.woldProfile a ε g θ‖ ^ (2 * d)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.tiltedLaw.eq_1",
+          "statement": "∀ (ν : MeasureTheory.Measure ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.tiltedLaw ν = ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν)⁻¹ • (MeasureTheory.Measure.map (fun (v : ℝ) => (0, v)) (ν.withDensity fun (v : ℝ) => ENNReal.ofReal √v) + MeasureTheory.Measure.map (fun (v : ℝ) => (v, 1 - v)) (ν.withDensity fun (v : ℝ) => ENNReal.ofReal √(1 - v)))"
+        }
+      ],
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.tiltedLaw",
+      "type": "MeasureTheory.Measure ℝ → MeasureTheory.Measure (ℝ × ℝ)",
+      "value": "fun (ν : MeasureTheory.Measure ℝ) =>\n  ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν)⁻¹ •\n    (MeasureTheory.Measure.map (fun (v : ℝ) => (0, v)) (ν.withDensity fun (v : ℝ) => ENNReal.ofReal √v) +\n      MeasureTheory.Measure.map (fun (v : ℝ) => (v, 1 - v)) (ν.withDensity fun (v : ℝ) => ENNReal.ofReal √(1 - v)))"
+    },
+    {
+      "equations": [
+        {
+          "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.transferOp.eq_1",
+          "statement": "∀ (t : ℝ) (m : MeasureTheory.Measure ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.transferOp t m = SpectralPhaseTransitionGeneralizedHermiteLaw.clmOf ℂ fun (h : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure)) => SpectralPhaseTransitionGeneralizedHermiteLaw.classOf SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure fun (x : ℝ) => ∫ (v : ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.branchValue t (↑(↑h : ℝ →ₘ[SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure] ℂ) : ℝ → ℂ) x v ∂m"
+        }
+      ],
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.transferOp",
+      "type": "ℝ →\n  MeasureTheory.Measure ℝ →\n    ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure) →L[ℂ]\n      ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure)",
+      "value": "fun (t : ℝ) (m : MeasureTheory.Measure ℝ) =>\n  SpectralPhaseTransitionGeneralizedHermiteLaw.clmOf ℂ\n    fun (h : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure)) =>\n    SpectralPhaseTransitionGeneralizedHermiteLaw.classOf SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure\n      fun (x : ℝ) => ∫ (v : ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.branchValue t (↑↑h) x v ∂m",
+      "value_typed": "fun (t : ℝ) (m : MeasureTheory.Measure ℝ) =>\n  SpectralPhaseTransitionGeneralizedHermiteLaw.clmOf ℂ\n    fun (h : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure)) =>\n    SpectralPhaseTransitionGeneralizedHermiteLaw.classOf SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure\n      fun (x : ℝ) =>\n      ∫ (v : ℝ),\n        SpectralPhaseTransitionGeneralizedHermiteLaw.branchValue t\n          (↑(↑h : ℝ →ₘ[SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure] ℂ) : ℝ → ℂ) x v ∂m"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.treeLaw",
+      "type": "(d : ℕ) →\n  [NeZero d] →\n    (ν : MeasureTheory.Measure ℝ) →\n      [MeasureTheory.IsProbabilityMeasure ν] → MeasureTheory.Measure (List Bool → Fin d × ℝ)",
+      "value": "fun (d : ℕ) [NeZero d] (ν : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure ν] =>\n  MeasureTheory.Measure.infinitePi fun (x : List Bool) => SpectralPhaseTransitionGeneralizedHermiteLaw.nodeLaw d ν"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure",
+      "type": "MeasureTheory.Measure ℝ",
+      "value": "MeasureTheory.volume.restrict (Set.Ioo 0 1)"
+    },
+    {
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.varLog",
+      "type": "MeasureTheory.Measure ℝ → ℝ",
+      "value": "fun (ν : MeasureTheory.Measure ℝ) =>\n  ProbabilityTheory.variance (fun (p : ℝ × ℝ) => -Real.log p.2)\n    (SpectralPhaseTransitionGeneralizedHermiteLaw.tiltedLaw ν)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.woldCoeff.eq_1",
+          "statement": "∀ (a : ℝ) (r : ℕ) (h : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)), SpectralPhaseTransitionGeneralizedHermiteLaw.woldCoeff a r h = (1 - SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV a * (ContinuousLinearMap.adjoint : (↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) →L[ℂ] ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)) → ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) →L[ℂ] ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)) (SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV a) : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) → ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)) (((ContinuousLinearMap.adjoint : (↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) →L[ℂ] ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)) → ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) →L[ℂ] ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)) (SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV a) ^ r : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) → ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)) h)"
+        }
+      ],
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.woldCoeff",
+      "type": "ℝ →\n  ℕ →\n    ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) →\n      ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)",
+      "value": "fun (a : ℝ) (r : ℕ) (h : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)) =>\n  (1 -\n      SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV a *\n        ContinuousLinearMap.adjoint (SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV a))\n    ((ContinuousLinearMap.adjoint (SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV a) ^ r) h)",
+      "value_typed": "fun (a : ℝ) (r : ℕ) (h : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)) =>\n  (1 -\n        SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV a *\n          (ContinuousLinearMap.adjoint :\n              (↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) →L[ℂ]\n                  ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)) →\n                ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) →L[ℂ]\n                  ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure))\n            (SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV a) :\n      ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) →\n        ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure))\n    (((ContinuousLinearMap.adjoint :\n              (↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) →L[ℂ]\n                  ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)) →\n                ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) →L[ℂ]\n                  ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure))\n            (SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV a) ^\n          r :\n        ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) →\n          ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure))\n      h)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℂ"
+      ],
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.woldProfile",
+      "type": "ℝ → ℝ → (ℝ → ℝ) → ℝ → ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)",
+      "value": "fun (a ε : ℝ) (g : ℝ → ℝ) (θ : ℝ) =>\n  SpectralPhaseTransitionGeneralizedHermiteLaw.woldSum a SpectralPhaseTransitionGeneralizedHermiteLaw.gapSeed θ +\n    ∑' (n : ℕ),\n      Complex.exp (-((↑n + 1) * ↑θ * Complex.I)) •\n        SpectralPhaseTransitionGeneralizedHermiteLaw.woldSum a\n          (SpectralPhaseTransitionGeneralizedHermiteLaw.scatterTerm a ε g n) θ",
+      "value_typed": "fun (a ε : ℝ) (g : ℝ → ℝ) (θ : ℝ) =>\n  SpectralPhaseTransitionGeneralizedHermiteLaw.woldSum a SpectralPhaseTransitionGeneralizedHermiteLaw.gapSeed θ +\n    ∑' (n : ℕ),\n      Complex.exp (-(((↑n : ℂ) + 1) * (↑θ : ℂ) * Complex.I)) •\n        SpectralPhaseTransitionGeneralizedHermiteLaw.woldSum a\n          (SpectralPhaseTransitionGeneralizedHermiteLaw.scatterTerm a ε g n) θ"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℂ"
+      ],
+      "kind": "def",
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.woldSum",
+      "type": "ℝ →\n  ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) →\n    ℝ → ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)",
+      "value": "fun (a : ℝ) (h : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)) (θ : ℝ) =>\n  ∑' (r : ℕ), Complex.exp (↑r * ↑θ * Complex.I) • SpectralPhaseTransitionGeneralizedHermiteLaw.woldCoeff a r h",
+      "value_typed": "fun (a : ℝ) (h : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)) (θ : ℝ) =>\n  ∑' (r : ℕ),\n    Complex.exp ((↑r : ℂ) * (↑θ : ℂ) * Complex.I) • SpectralPhaseTransitionGeneralizedHermiteLaw.woldCoeff a r h"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.IsUnitDensity",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.admissible",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.beyond_singular_mass",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.beyond_singular_mass",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.branchValue",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.circleForm",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.circleForm",
+      "details": [
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.clmOf",
+      "details": [
+        "Exists.choose"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.covMatrix",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.criticalWeight",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.criticalWeight",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.densitySq",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.dimConst",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.essRadius",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.explicit_law_beyond_singular_mass",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.explicit_law_beyond_singular_mass",
+      "details": [
+        "ENNReal.toReal",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.fixed_weight_price",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.fixed_weight_price",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.forest_operator_setup",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.forest_optimal_depth_mixing_variance_synthesis",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.forest_optimal_depth_mixing_variance_synthesis",
+      "details": [
+        "ENNReal.toReal",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.forest_optimal_depth_mixing_variance_synthesis",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gapConst",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gapSeed",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gapSeed",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_fixed_weights",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_fixed_weights",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_mixing_gain",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_optimal_polynomial_limit",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_optimal_polynomial_limit",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_stationary_density",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_variance_law",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_variance_law",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite_characterization",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite_characterization",
+      "details": [
+        "MeasureTheory.integral",
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor",
+      "details": [
+        "MeasureTheory.integral",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.hsInner",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.hsInner",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.hsNormSq",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.laguerre",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.laguerre",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.leadValue",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.legendrePoly",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.limitCoeff",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.limitCoeff",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.limitCoeff",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.meanLog",
+      "details": [
+        "MeasureTheory.integral",
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.mirrorLaw",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at ENNReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_legendre",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_legendre",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_legendre",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_saturation",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_saturation",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_variance_law",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.realChoose",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.rootFactor",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.scatterTerm",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.scatterTerm",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.shiftComb",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.shift_is_pure",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.spectral_radius_identity",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.statDensity",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.stationaryLaw",
+      "details": [
+        "Exists.choose"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.stripOp",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.stripValue",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.stripValue",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.superForm",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_collapse",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_collapse",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_iff",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_iff",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_scattering",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_scattering",
+      "details": [
+        "ENNReal.toReal",
+        "Real.sqrt",
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_variance_law",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_variance_law",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.tiltedLaw",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.tiltedLaw",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup",
+      "details": [
+        "MeasureTheory.integral",
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.transferOp",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.transfer_operator_setup",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.varLog",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.white_noise_variance",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.white_noise_variance",
+      "details": [
+        "MeasureTheory.integral",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.woldProfile",
+      "details": [
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpectralPhaseTransitionGeneralizedHermiteLaw.woldSum",
+      "details": [
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.beyond_singular_mass",
+      "statement": "∀ (a : ℝ), 0 < a → a ≤ 1 / 3 → ‖SpectralPhaseTransitionGeneralizedHermiteLaw.transferOp 0 (SpectralPhaseTransitionGeneralizedHermiteLaw.mirrorLaw a)‖ ≤ √((5 + 2 * √2) / 4) ∧ √((5 + 2 * √2) / 4) < √2 ∧ ∀ (g : ℝ → ℝ) (ε : ℝ) (ν : MeasureTheory.Measure ℝ) [inst : MeasureTheory.IsProbabilityMeasure ν], SpectralPhaseTransitionGeneralizedHermiteLaw.IsUnitDensity g → 0 < ε → ε < 1 → ν = SpectralPhaseTransitionGeneralizedHermiteLaw.mixLaw ε (SpectralPhaseTransitionGeneralizedHermiteLaw.mirrorLaw a) g → ε * √((5 + 2 * √2) / 4) < SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν → ν (Set.Ioo 0 1) = 1 ∧ 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.acMass ν ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν < ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) ∧ ∀ (d : ℕ) [inst_1 : NeZero d] (k : ℕ) (H : Polynomial ℝ), Polynomial.eval 1 H = 1 → Asymptotics.IsEquivalent Filter.atTop (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D k H) fun (D : ℕ) => (32 * SpectralPhaseTransitionGeneralizedHermiteLaw.densitySq ν / 9) ^ d * SpectralPhaseTransitionGeneralizedHermiteLaw.leadValue (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H ^ 2 * SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν ^ (2 * D) * (SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst k (Polynomial.rootMultiplicity (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H) * (SpectralPhaseTransitionGeneralizedHermiteLaw.gapConst ν / ↑D) ^ (k + Polynomial.rootMultiplicity (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H)) * (1 / ((4 * Real.pi * ↑D) ^ (↑d / 2) * √(SpectralPhaseTransitionGeneralizedHermiteLaw.covMatrix d ν).det))",
+      "statement_sha256": "dd88ef41a8074ff2d2a1cd902e134a4d32553caf6201f3496f4c2b887fa34c1f",
+      "statement_typed": "∀ (a : ℝ), 0 < a → a ≤ 1 / 3 → ‖SpectralPhaseTransitionGeneralizedHermiteLaw.transferOp 0 (SpectralPhaseTransitionGeneralizedHermiteLaw.mirrorLaw a)‖ ≤ √((5 + 2 * √2) / 4) ∧ √((5 + 2 * √2) / 4) < √2 ∧ ∀ (g : ℝ → ℝ) (ε : ℝ) (ν : MeasureTheory.Measure ℝ) [inst : MeasureTheory.IsProbabilityMeasure ν], SpectralPhaseTransitionGeneralizedHermiteLaw.IsUnitDensity g → 0 < ε → ε < 1 → ν = SpectralPhaseTransitionGeneralizedHermiteLaw.mixLaw ε (SpectralPhaseTransitionGeneralizedHermiteLaw.mirrorLaw a) g → ε * √((5 + 2 * √2) / 4) < SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν → (ν : Set ℝ → ENNReal) (Set.Ioo 0 1) = 1 ∧ 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.acMass ν ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν < ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) ∧ ∀ (d : ℕ) [inst_1 : NeZero d] (k : ℕ) (H : Polynomial ℝ), Polynomial.eval 1 H = 1 → Asymptotics.IsEquivalent Filter.atTop (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D k H) fun (D : ℕ) => (32 * SpectralPhaseTransitionGeneralizedHermiteLaw.densitySq ν / 9) ^ d * SpectralPhaseTransitionGeneralizedHermiteLaw.leadValue (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H ^ 2 * SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν ^ (2 * D) * (SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst k (Polynomial.rootMultiplicity (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H) * (SpectralPhaseTransitionGeneralizedHermiteLaw.gapConst ν / (↑D : ℝ)) ^ (k + Polynomial.rootMultiplicity (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H)) * (1 / ((4 * Real.pi * (↑D : ℝ)) ^ ((↑d : ℝ) / 2) * √(SpectralPhaseTransitionGeneralizedHermiteLaw.covMatrix d ν).det))"
+    },
+    {
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.explicit_law_beyond_singular_mass",
+      "statement": "∃ (ν : MeasureTheory.Measure ℝ) (_ : MeasureTheory.IsProbabilityMeasure ν), (ν = SpectralPhaseTransitionGeneralizedHermiteLaw.mixLaw (99 / 100) (SpectralPhaseTransitionGeneralizedHermiteLaw.mirrorLaw (1 / 3)) fun (x : ℝ) => 1) ∧ ν (Set.Ioo 0 1) = 1 ∧ 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.acMass ν ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν ≤ ENNReal.ofReal (99 / 100 * √((5 + 2 * √2) / 4)) ∧ 99 / 100 * √((5 + 2 * √2) / 4) < SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν = 99 / 100 * ((1 + √2) / √3) + 1 / 75 ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν < 99 * √2 / 100 ∧ √2 * ((ν.singularPart MeasureTheory.volume) (Set.Ioo 0 1)).toReal = 99 * √2 / 100",
+      "statement_sha256": "5b1e9ea446b25c43f4aa1117fc8f7970f49fe2756bfcc02759f5f7473a4abd14",
+      "statement_typed": "∃ (ν : MeasureTheory.Measure ℝ) (_ : MeasureTheory.IsProbabilityMeasure ν), (ν = SpectralPhaseTransitionGeneralizedHermiteLaw.mixLaw (99 / 100) (SpectralPhaseTransitionGeneralizedHermiteLaw.mirrorLaw (1 / 3)) fun (x : ℝ) => 1) ∧ (ν : Set ℝ → ENNReal) (Set.Ioo 0 1) = 1 ∧ 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.acMass ν ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν ≤ ENNReal.ofReal (99 / 100 * √((5 + 2 * √2) / 4)) ∧ 99 / 100 * √((5 + 2 * √2) / 4) < SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν = 99 / 100 * ((1 + √2) / √3) + 1 / 75 ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν < 99 * √2 / 100 ∧ √2 * ((ν.singularPart MeasureTheory.volume : Set ℝ → ENNReal) (Set.Ioo 0 1)).toReal = 99 * √2 / 100"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.fixed_weight_price",
+      "statement": "∀ (k : ℕ), (∀ (m : ℕ), ↑(2 * k + 2 * m - 1).doubleFactorial / SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst k m = 1 / ↑(k / 2).factorial * ∏ j ∈ Finset.Icc 1 (k / 2), (↑((k + 1) / 2) + ↑m + ↑j - 1 / 2)) ∧ (k ≤ 1 → ∀ (m : ℕ), ↑(2 * k + 2 * m - 1).doubleFactorial / SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst k m = 1) ∧ (2 ≤ k → (∀ (m : ℕ), 1 < ↑(2 * k + 2 * m - 1).doubleFactorial / SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst k m) ∧ StrictMono fun (m : ℕ) => ↑(2 * k + 2 * m - 1).doubleFactorial / SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst k m)",
+      "statement_sha256": "75e8170ea1534140666114643f8789913d536f4d22e7e5f443be8162bd3c6007",
+      "statement_typed": "∀ (k : ℕ), (∀ (m : ℕ), (↑(2 * k + 2 * m - 1).doubleFactorial : ℝ) / SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst k m = 1 / (↑(k / 2).factorial : ℝ) * ∏ j ∈ Finset.Icc 1 (k / 2), ((↑((k + 1) / 2) : ℝ) + (↑m : ℝ) + (↑j : ℝ) - 1 / 2)) ∧ (k ≤ 1 → ∀ (m : ℕ), (↑(2 * k + 2 * m - 1).doubleFactorial : ℝ) / SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst k m = 1) ∧ (2 ≤ k → (∀ (m : ℕ), 1 < (↑(2 * k + 2 * m - 1).doubleFactorial : ℝ) / SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst k m) ∧ StrictMono fun (m : ℕ) => (↑(2 * k + 2 * m - 1).doubleFactorial : ℝ) / SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst k m)"
+    },
+    {
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.forest_operator_setup",
+      "statement": "∀ (d : ℕ) [inst : NeZero d] (ν : MeasureTheory.Measure ℝ) [inst_1 : MeasureTheory.IsProbabilityMeasure ν], ν (Set.Ioo 0 1) = 1 → (∀ (D : ℕ) (h : ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d))), MeasureTheory.Integrable (fun (ω : List Bool → Fin d × ℝ) => (SpectralPhaseTransitionGeneralizedHermiteLaw.leafProj ω D) h) (SpectralPhaseTransitionGeneralizedHermiteLaw.treeLaw d ν) ∧ (SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp d ν D) h = ∫ (ω : List Bool → Fin d × ℝ), (SpectralPhaseTransitionGeneralizedHermiteLaw.leafProj ω D) h ∂SpectralPhaseTransitionGeneralizedHermiteLaw.treeLaw d ν) ∧ (∀ (h : ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d))), ↑↑((SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp d ν 0) h) =ᵐ[SpectralPhaseTransitionGeneralizedHermiteLaw.cube d] fun (x : Fin d → ℝ) => ∫ (y : Fin d → ℝ), ↑↑h y ∂SpectralPhaseTransitionGeneralizedHermiteLaw.cube d) ∧ (∀ (D : ℕ), SpectralPhaseTransitionGeneralizedHermiteLaw.hsNormSq (SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp d ν D) ≤ 2 ^ D) ∧ ∀ (D : ℕ) (P : Polynomial ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.hsNormSq (SpectralPhaseTransitionGeneralizedHermiteLaw.shiftComb d ν D P) < ⊤",
+      "statement_sha256": "ee726ab447bdbaefd30af941dc5dd602e7de685c9a7ed59b939278d20c32f15a",
+      "statement_typed": "∀ (d : ℕ) [inst : NeZero d] (ν : MeasureTheory.Measure ℝ) [inst_1 : MeasureTheory.IsProbabilityMeasure ν], (ν : Set ℝ → ENNReal) (Set.Ioo 0 1) = 1 → (∀ (D : ℕ) (h : ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d))), MeasureTheory.Integrable (fun (ω : List Bool → Fin d × ℝ) => (SpectralPhaseTransitionGeneralizedHermiteLaw.leafProj ω D : ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d)) → ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d))) h) (SpectralPhaseTransitionGeneralizedHermiteLaw.treeLaw d ν) ∧ (SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp d ν D : ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d)) → ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d))) h = ∫ (ω : List Bool → Fin d × ℝ), (SpectralPhaseTransitionGeneralizedHermiteLaw.leafProj ω D : ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d)) → ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d))) h ∂SpectralPhaseTransitionGeneralizedHermiteLaw.treeLaw d ν) ∧ (∀ (h : ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d))), (↑(↑((SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp d ν 0 : ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d)) → ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d))) h) : (Fin d → ℝ) →ₘ[SpectralPhaseTransitionGeneralizedHermiteLaw.cube d] ℝ) : (Fin d → ℝ) → ℝ) =ᵐ[SpectralPhaseTransitionGeneralizedHermiteLaw.cube d] fun (x : Fin d → ℝ) => ∫ (y : Fin d → ℝ), (↑(↑h : (Fin d → ℝ) →ₘ[SpectralPhaseTransitionGeneralizedHermiteLaw.cube d] ℝ) : (Fin d → ℝ) → ℝ) y ∂SpectralPhaseTransitionGeneralizedHermiteLaw.cube d) ∧ (∀ (D : ℕ), SpectralPhaseTransitionGeneralizedHermiteLaw.hsNormSq (SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp d ν D) ≤ 2 ^ D) ∧ ∀ (D : ℕ) (P : Polynomial ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.hsNormSq (SpectralPhaseTransitionGeneralizedHermiteLaw.shiftComb d ν D P) < ⊤"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.forest_optimal_depth_mixing_variance_synthesis",
+      "statement": "∀ (d k : ℕ) [inst : NeZero d] (ν : MeasureTheory.Measure ℝ) [inst_1 : MeasureTheory.IsProbabilityMeasure ν], ν (Set.Ioo 0 1) = 1 → ∀ (H : Polynomial ℝ), Polynomial.eval 1 H = 1 → spectralRadius ℂ (SpectralPhaseTransitionGeneralizedHermiteLaw.transferOp 0 ν) = max (ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν)) (SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν) ∧ (0 < SpectralPhaseTransitionGeneralizedHermiteLaw.acMass ν → SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν < ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) → (SpectralPhaseTransitionGeneralizedHermiteLaw.stationaryLaw ν = SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure.withDensity fun (x : ℝ) => ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.statDensity ν x)) ∧ MeasureTheory.MemLp (SpectralPhaseTransitionGeneralizedHermiteLaw.statDensity ν) 2 SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure ∧ Asymptotics.IsEquivalent Filter.atTop (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D k H) fun (D : ℕ) => (32 * SpectralPhaseTransitionGeneralizedHermiteLaw.densitySq ν / 9) ^ d * SpectralPhaseTransitionGeneralizedHermiteLaw.leadValue (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H ^ 2 * SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν ^ (2 * D) * (SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst k (Polynomial.rootMultiplicity (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H) * (SpectralPhaseTransitionGeneralizedHermiteLaw.gapConst ν / ↑D) ^ (k + Polynomial.rootMultiplicity (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H)) * (1 / ((4 * Real.pi * ↑D) ^ (↑d / 2) * √(SpectralPhaseTransitionGeneralizedHermiteLaw.covMatrix d ν).det))) ∧ (∃ (ν' : MeasureTheory.Measure ℝ) (_ : MeasureTheory.IsProbabilityMeasure ν'), ν' (Set.Ioo 0 1) = 1 ∧ 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.acMass ν' ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν' < ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν') ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν' < √2 * ((ν'.singularPart MeasureTheory.volume) (Set.Ioo 0 1)).toReal) ∧ (∀ (a ε : ℝ) (g : ℝ → ℝ) (p : ENNReal), a ∈ Set.Ioo 0 1 → ε ∈ Set.Ioo 0 1 → SpectralPhaseTransitionGeneralizedHermiteLaw.IsUnitDensity g → 1 < p → MeasureTheory.MemLp g p SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure → ν = SpectralPhaseTransitionGeneralizedHermiteLaw.mixLaw ε (MeasureTheory.Measure.dirac a) g → SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν < √2 * ε → 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.dimConst d * SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.superForm d a ε g) H k ∧ Filter.Tendsto (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D k H / ((2 * ε ^ 2) ^ D * ↑D ^ (-(↑d - 1) / 2))) Filter.atTop (nhds (SpectralPhaseTransitionGeneralizedHermiteLaw.dimConst d * SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.superForm d a ε g) H k))) ∧ ∀ a ∈ Set.Ioo 0 1, ν = MeasureTheory.Measure.dirac a → H = 1 → Filter.Tendsto (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D k 1 / (2 ^ D * ↑D ^ (-(↑d - 1) / 2))) Filter.atTop (nhds (SpectralPhaseTransitionGeneralizedHermiteLaw.dimConst d * SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm d) 1 k)) ∧ (d - 1 ≤ k → SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm d) 1 k = 2 ^ (d - 1))",
+      "statement_sha256": "a765b57fcdb41315b735ff84dc7cafd620ae246c361f090937e75df05976eb02",
+      "statement_typed": "∀ (d k : ℕ) [inst : NeZero d] (ν : MeasureTheory.Measure ℝ) [inst_1 : MeasureTheory.IsProbabilityMeasure ν], (ν : Set ℝ → ENNReal) (Set.Ioo 0 1) = 1 → ∀ (H : Polynomial ℝ), Polynomial.eval 1 H = 1 → spectralRadius ℂ (SpectralPhaseTransitionGeneralizedHermiteLaw.transferOp 0 ν) = max (ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν)) (SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν) ∧ (0 < SpectralPhaseTransitionGeneralizedHermiteLaw.acMass ν → SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν < ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) → (SpectralPhaseTransitionGeneralizedHermiteLaw.stationaryLaw ν = SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure.withDensity fun (x : ℝ) => ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.statDensity ν x)) ∧ MeasureTheory.MemLp (SpectralPhaseTransitionGeneralizedHermiteLaw.statDensity ν) 2 SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure ∧ Asymptotics.IsEquivalent Filter.atTop (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D k H) fun (D : ℕ) => (32 * SpectralPhaseTransitionGeneralizedHermiteLaw.densitySq ν / 9) ^ d * SpectralPhaseTransitionGeneralizedHermiteLaw.leadValue (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H ^ 2 * SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν ^ (2 * D) * (SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst k (Polynomial.rootMultiplicity (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H) * (SpectralPhaseTransitionGeneralizedHermiteLaw.gapConst ν / (↑D : ℝ)) ^ (k + Polynomial.rootMultiplicity (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H)) * (1 / ((4 * Real.pi * (↑D : ℝ)) ^ ((↑d : ℝ) / 2) * √(SpectralPhaseTransitionGeneralizedHermiteLaw.covMatrix d ν).det))) ∧ (∃ (ν' : MeasureTheory.Measure ℝ) (_ : MeasureTheory.IsProbabilityMeasure ν'), (ν' : Set ℝ → ENNReal) (Set.Ioo 0 1) = 1 ∧ 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.acMass ν' ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν' < ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν') ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν' < √2 * ((ν'.singularPart MeasureTheory.volume : Set ℝ → ENNReal) (Set.Ioo 0 1)).toReal) ∧ (∀ (a ε : ℝ) (g : ℝ → ℝ) (p : ENNReal), a ∈ Set.Ioo 0 1 → ε ∈ Set.Ioo 0 1 → SpectralPhaseTransitionGeneralizedHermiteLaw.IsUnitDensity g → 1 < p → MeasureTheory.MemLp g p SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure → ν = SpectralPhaseTransitionGeneralizedHermiteLaw.mixLaw ε (MeasureTheory.Measure.dirac a) g → SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν < √2 * ε → 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.dimConst d * SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.superForm d a ε g) H k ∧ Filter.Tendsto (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D k H / ((2 * ε ^ 2) ^ D * (↑D : ℝ) ^ (-((↑d : ℝ) - 1) / 2))) Filter.atTop (nhds (SpectralPhaseTransitionGeneralizedHermiteLaw.dimConst d * SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.superForm d a ε g) H k))) ∧ ∀ a ∈ Set.Ioo 0 1, ν = MeasureTheory.Measure.dirac a → H = 1 → Filter.Tendsto (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D k 1 / (2 ^ D * (↑D : ℝ) ^ (-((↑d : ℝ) - 1) / 2))) Filter.atTop (nhds (SpectralPhaseTransitionGeneralizedHermiteLaw.dimConst d * SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm d) 1 k)) ∧ (d - 1 ≤ k → SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm d) 1 k = 2 ^ (d - 1))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_fixed_weights",
+      "statement": "∀ (d : ℕ) [inst : NeZero d] (ν : MeasureTheory.Measure ℝ) [inst_1 : MeasureTheory.IsProbabilityMeasure ν], ν (Set.Ioo 0 1) = 1 → 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.acMass ν → SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν < ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) → ∀ (k m : ℕ) (H : Polynomial ℝ), Polynomial.eval 1 H = 1 → Polynomial.rootMultiplicity (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H = m → (∀ q ∈ SpectralPhaseTransitionGeneralizedHermiteLaw.admissible k, ((fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar d ν D (H * q)) =O[Filter.atTop] fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν ^ (2 * D) * ↑D ^ (-↑d / 2 - ↑k - ↑m)) ↔ q = SpectralPhaseTransitionGeneralizedHermiteLaw.rootFactor (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) ^ k) ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.rootFactor (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) ^ k ∈ SpectralPhaseTransitionGeneralizedHermiteLaw.admissible k ∧ Filter.Tendsto (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar d ν D (H * SpectralPhaseTransitionGeneralizedHermiteLaw.rootFactor (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) ^ k) / SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D k H) Filter.atTop (nhds (↑(2 * k + 2 * m - 1).doubleFactorial / SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst k m))",
+      "statement_sha256": "d67a09edc25e7af746e3c3350630ed5ffc382652f4238cd8d9afb6f1c00f908c",
+      "statement_typed": "∀ (d : ℕ) [inst : NeZero d] (ν : MeasureTheory.Measure ℝ) [inst_1 : MeasureTheory.IsProbabilityMeasure ν], (ν : Set ℝ → ENNReal) (Set.Ioo 0 1) = 1 → 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.acMass ν → SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν < ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) → ∀ (k m : ℕ) (H : Polynomial ℝ), Polynomial.eval 1 H = 1 → Polynomial.rootMultiplicity (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H = m → (∀ q ∈ SpectralPhaseTransitionGeneralizedHermiteLaw.admissible k, ((fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar d ν D (H * q)) =O[Filter.atTop] fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν ^ (2 * D) * (↑D : ℝ) ^ (-(↑d : ℝ) / 2 - (↑k : ℝ) - (↑m : ℝ))) ↔ q = SpectralPhaseTransitionGeneralizedHermiteLaw.rootFactor (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) ^ k) ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.rootFactor (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) ^ k ∈ SpectralPhaseTransitionGeneralizedHermiteLaw.admissible k ∧ Filter.Tendsto (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar d ν D (H * SpectralPhaseTransitionGeneralizedHermiteLaw.rootFactor (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) ^ k) / SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D k H) Filter.atTop (nhds ((↑(2 * k + 2 * m - 1).doubleFactorial : ℝ) / SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst k m))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_mixing_gain",
+      "statement": "∀ (d : ℕ) [inst : NeZero d] (ν : MeasureTheory.Measure ℝ) [inst_1 : MeasureTheory.IsProbabilityMeasure ν], ν (Set.Ioo 0 1) = 1 → 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.acMass ν → SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν < ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) → ∀ (k m : ℕ) (H : Polynomial ℝ), Polynomial.eval 1 H = 1 → Polynomial.rootMultiplicity (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H = m → (Asymptotics.IsEquivalent Filter.atTop (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D k H / SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D 0 H) fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst k m / SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst 0 m * (SpectralPhaseTransitionGeneralizedHermiteLaw.gapConst ν / ↑D) ^ k) ∧ (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D k H / SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D 0 1) =Θ[Filter.atTop] fun (D : ℕ) => ↑D ^ (-(↑k + ↑m))",
+      "statement_sha256": "8ceddfcd8d6e05be5d6c2c50850365d4abfa48cc97cd888c676f7f3ed62fa118",
+      "statement_typed": "∀ (d : ℕ) [inst : NeZero d] (ν : MeasureTheory.Measure ℝ) [inst_1 : MeasureTheory.IsProbabilityMeasure ν], (ν : Set ℝ → ENNReal) (Set.Ioo 0 1) = 1 → 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.acMass ν → SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν < ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) → ∀ (k m : ℕ) (H : Polynomial ℝ), Polynomial.eval 1 H = 1 → Polynomial.rootMultiplicity (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H = m → (Asymptotics.IsEquivalent Filter.atTop (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D k H / SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D 0 H) fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst k m / SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst 0 m * (SpectralPhaseTransitionGeneralizedHermiteLaw.gapConst ν / (↑D : ℝ)) ^ k) ∧ (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D k H / SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D 0 1) =Θ[Filter.atTop] fun (D : ℕ) => (↑D : ℝ) ^ (-((↑k : ℝ) + (↑m : ℝ)))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_optimal_polynomial_limit",
+      "statement": "∀ (d : ℕ) [inst : NeZero d] (ν : MeasureTheory.Measure ℝ) [inst_1 : MeasureTheory.IsProbabilityMeasure ν], ν (Set.Ioo 0 1) = 1 → 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.acMass ν → SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν < ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) → ∀ (k m : ℕ) (H : Polynomial ℝ), Polynomial.eval 1 H = 1 → Polynomial.rootMultiplicity (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H = m → ∀ (q : ℕ → Polynomial ℝ), (∀ (D : ℕ), SpectralPhaseTransitionGeneralizedHermiteLaw.IsMixMinimizer (SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar d ν D) H k (q D)) → (∀ (D : ℕ), 1 ≤ D → ∃! a : Fin (k + 1) → ℝ, q D = Polynomial.C (↑D ^ (-↑k / 2)) * ∑ j : Fin (k + 1), Polynomial.C (a j) * (Polynomial.C √↑D * SpectralPhaseTransitionGeneralizedHermiteLaw.rootFactor (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν)) ^ ↑j) ∧ (∀ (a : ℕ → Fin (k + 1) → ℝ), (∀ (D : ℕ), 1 ≤ D → q D = Polynomial.C (↑D ^ (-↑k / 2)) * ∑ j : Fin (k + 1), Polynomial.C (a D j) * (Polynomial.C √↑D * SpectralPhaseTransitionGeneralizedHermiteLaw.rootFactor (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν)) ^ ↑j) → ∀ (j : Fin (k + 1)), Filter.Tendsto (fun (D : ℕ) => a D j) Filter.atTop (nhds (SpectralPhaseTransitionGeneralizedHermiteLaw.limitCoeff ν k m ↑j))) ∧ ∀ (j : ℕ), Filter.Tendsto (fun (D : ℕ) => (q D).coeff j) Filter.atTop (nhds ((SpectralPhaseTransitionGeneralizedHermiteLaw.rootFactor (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) ^ k).coeff j))",
+      "statement_sha256": "6af8fd3322fa636d8a24914bf2db91366c8b71dab9aad1f493ceb8af410ba854",
+      "statement_typed": "∀ (d : ℕ) [inst : NeZero d] (ν : MeasureTheory.Measure ℝ) [inst_1 : MeasureTheory.IsProbabilityMeasure ν], (ν : Set ℝ → ENNReal) (Set.Ioo 0 1) = 1 → 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.acMass ν → SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν < ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) → ∀ (k m : ℕ) (H : Polynomial ℝ), Polynomial.eval 1 H = 1 → Polynomial.rootMultiplicity (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H = m → ∀ (q : ℕ → Polynomial ℝ), (∀ (D : ℕ), SpectralPhaseTransitionGeneralizedHermiteLaw.IsMixMinimizer (SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar d ν D) H k (q D)) → (∀ (D : ℕ), 1 ≤ D → ∃! a : Fin (k + 1) → ℝ, q D = (Polynomial.C : ℝ → Polynomial ℝ) ((↑D : ℝ) ^ (-(↑k : ℝ) / 2)) * ∑ j : Fin (k + 1), (Polynomial.C : ℝ → Polynomial ℝ) (a j) * ((Polynomial.C : ℝ → Polynomial ℝ) √(↑D : ℝ) * SpectralPhaseTransitionGeneralizedHermiteLaw.rootFactor (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν)) ^ (↑j : ℕ)) ∧ (∀ (a : ℕ → Fin (k + 1) → ℝ), (∀ (D : ℕ), 1 ≤ D → q D = (Polynomial.C : ℝ → Polynomial ℝ) ((↑D : ℝ) ^ (-(↑k : ℝ) / 2)) * ∑ j : Fin (k + 1), (Polynomial.C : ℝ → Polynomial ℝ) (a D j) * ((Polynomial.C : ℝ → Polynomial ℝ) √(↑D : ℝ) * SpectralPhaseTransitionGeneralizedHermiteLaw.rootFactor (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν)) ^ (↑j : ℕ)) → ∀ (j : Fin (k + 1)), Filter.Tendsto (fun (D : ℕ) => a D j) Filter.atTop (nhds (SpectralPhaseTransitionGeneralizedHermiteLaw.limitCoeff ν k m (↑j : ℕ)))) ∧ ∀ (j : ℕ), Filter.Tendsto (fun (D : ℕ) => ((q D).coeff : ℕ → ℝ) j) Filter.atTop (nhds (((SpectralPhaseTransitionGeneralizedHermiteLaw.rootFactor (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) ^ k).coeff : ℕ → ℝ) j))"
+    },
+    {
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_stationary_density",
+      "statement": "∀ (ν : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure ν], ν (Set.Ioo 0 1) = 1 → 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.acMass ν → SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν < ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) → ν ≠ MeasureTheory.Measure.dirac (1 / 2) ∧ (SpectralPhaseTransitionGeneralizedHermiteLaw.stationaryLaw ν = SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure.withDensity fun (x : ℝ) => ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.statDensity ν x)) ∧ MeasureTheory.MemLp (SpectralPhaseTransitionGeneralizedHermiteLaw.statDensity ν) 2 SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure ∧ 1 ≤ SpectralPhaseTransitionGeneralizedHermiteLaw.densitySq ν",
+      "statement_sha256": "f2c00751e3a40b0e6b44403acc7c46dfb0b992fc1b6af001528074cdd024358e",
+      "statement_typed": "∀ (ν : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure ν], (ν : Set ℝ → ENNReal) (Set.Ioo 0 1) = 1 → 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.acMass ν → SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν < ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) → ν ≠ MeasureTheory.Measure.dirac (1 / 2) ∧ (SpectralPhaseTransitionGeneralizedHermiteLaw.stationaryLaw ν = SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure.withDensity fun (x : ℝ) => ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.statDensity ν x)) ∧ MeasureTheory.MemLp (SpectralPhaseTransitionGeneralizedHermiteLaw.statDensity ν) 2 SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure ∧ 1 ≤ SpectralPhaseTransitionGeneralizedHermiteLaw.densitySq ν"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.gap_variance_law",
+      "statement": "∀ (d : ℕ) [inst : NeZero d] (ν : MeasureTheory.Measure ℝ) [inst_1 : MeasureTheory.IsProbabilityMeasure ν], ν (Set.Ioo 0 1) = 1 → 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.acMass ν → SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν < ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) → ∀ (k m : ℕ) (H : Polynomial ℝ), Polynomial.eval 1 H = 1 → Polynomial.rootMultiplicity (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H = m → (∃ (Ht : Polynomial ℝ), H = SpectralPhaseTransitionGeneralizedHermiteLaw.rootFactor (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) ^ m * Ht ∧ Polynomial.eval (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) Ht = SpectralPhaseTransitionGeneralizedHermiteLaw.leadValue (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.leadValue (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H ≠ 0) ∧ Asymptotics.IsEquivalent Filter.atTop (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D k H) fun (D : ℕ) => (32 * SpectralPhaseTransitionGeneralizedHermiteLaw.densitySq ν / 9) ^ d * SpectralPhaseTransitionGeneralizedHermiteLaw.leadValue (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H ^ 2 * SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν ^ (2 * D) * (SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst k m * (SpectralPhaseTransitionGeneralizedHermiteLaw.gapConst ν / ↑D) ^ (k + m)) * (1 / ((4 * Real.pi * ↑D) ^ (↑d / 2) * √(SpectralPhaseTransitionGeneralizedHermiteLaw.covMatrix d ν).det))",
+      "statement_sha256": "11f999f51e97927ca5991b2a9e644d672be060746a7c32fa70ebf81c07bee53d",
+      "statement_typed": "∀ (d : ℕ) [inst : NeZero d] (ν : MeasureTheory.Measure ℝ) [inst_1 : MeasureTheory.IsProbabilityMeasure ν], (ν : Set ℝ → ENNReal) (Set.Ioo 0 1) = 1 → 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.acMass ν → SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν < ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) → ∀ (k m : ℕ) (H : Polynomial ℝ), Polynomial.eval 1 H = 1 → Polynomial.rootMultiplicity (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H = m → (∃ (Ht : Polynomial ℝ), H = SpectralPhaseTransitionGeneralizedHermiteLaw.rootFactor (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) ^ m * Ht ∧ Polynomial.eval (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) Ht = SpectralPhaseTransitionGeneralizedHermiteLaw.leadValue (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.leadValue (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H ≠ 0) ∧ Asymptotics.IsEquivalent Filter.atTop (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D k H) fun (D : ℕ) => (32 * SpectralPhaseTransitionGeneralizedHermiteLaw.densitySq ν / 9) ^ d * SpectralPhaseTransitionGeneralizedHermiteLaw.leadValue (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν) H ^ 2 * SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν ^ (2 * D) * (SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst k m * (SpectralPhaseTransitionGeneralizedHermiteLaw.gapConst ν / (↑D : ℝ)) ^ (k + m)) * (1 / ((4 * Real.pi * (↑D : ℝ)) ^ ((↑d : ℝ) / 2) * √(SpectralPhaseTransitionGeneralizedHermiteLaw.covMatrix d ν).det))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → WithBot ℕ",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite_characterization",
+      "statement": "∀ (k m : ℕ), ((SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite k m).Monic ∧ (SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite k m).natDegree = k ∧ ∀ (q : Polynomial ℝ), q.degree < ↑k → ∫ (x : ℝ), Polynomial.eval x (SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite k m) * Polynomial.eval x q * (x ^ (2 * m) * Real.exp (-x ^ 2 / 2)) = 0) ∧ (∀ (p : Polynomial ℝ), p.Monic → p.natDegree = k → (∀ (q : Polynomial ℝ), q.degree < ↑k → ∫ (x : ℝ), Polynomial.eval x p * Polynomial.eval x q * (x ^ (2 * m) * Real.exp (-x ^ 2 / 2)) = 0) → p = SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite k m) ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst k 0 = ↑k.factorial",
+      "statement_sha256": "17a5994c3261e6864343e2a7b16e2b96e79867f33ee6276022aa6887862fb513",
+      "statement_typed": "∀ (k m : ℕ), ((SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite k m).Monic ∧ (SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite k m).natDegree = k ∧ ∀ (q : Polynomial ℝ), q.degree < (↑k : WithBot ℕ) → ∫ (x : ℝ), Polynomial.eval x (SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite k m) * Polynomial.eval x q * (x ^ (2 * m) * Real.exp (-x ^ 2 / 2)) = 0) ∧ (∀ (p : Polynomial ℝ), p.Monic → p.natDegree = k → (∀ (q : Polynomial ℝ), q.degree < (↑k : WithBot ℕ) → ∫ (x : ℝ), Polynomial.eval x p * Polynomial.eval x q * (x ^ (2 * m) * Real.exp (-x ^ 2 / 2)) = 0) → p = SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite k m) ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst k 0 = (↑k.factorial : ℝ)"
+    },
+    {
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.optimal_mixture_unique",
+      "statement": "∀ (d : ℕ) [inst : NeZero d] (ν : MeasureTheory.Measure ℝ) [inst_1 : MeasureTheory.IsProbabilityMeasure ν], ν (Set.Ioo 0 1) = 1 → ∀ (D k : ℕ) (H : Polynomial ℝ), Polynomial.eval 1 H = 1 → 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D k H ∧ ∃ (q : Polynomial ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.IsMixMinimizer (SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar d ν D) H k q ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar d ν D (H * q) = SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D k H ∧ ∀ (p : Polynomial ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.IsMixMinimizer (SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar d ν D) H k p → p = q",
+      "statement_sha256": "66591f8b210903f0b70ea29c7ca6a38d0cd9617bb4767b87d161e823008fdbe9",
+      "statement_typed": "∀ (d : ℕ) [inst : NeZero d] (ν : MeasureTheory.Measure ℝ) [inst_1 : MeasureTheory.IsProbabilityMeasure ν], (ν : Set ℝ → ENNReal) (Set.Ioo 0 1) = 1 → ∀ (D k : ℕ) (H : Polynomial ℝ), Polynomial.eval 1 H = 1 → 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D k H ∧ ∃ (q : Polynomial ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.IsMixMinimizer (SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar d ν D) H k q ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar d ν D (H * q) = SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D k H ∧ ∀ (p : Polynomial ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.IsMixMinimizer (SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar d ν D) H k p → p = q"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_legendre",
+      "statement": "∀ (d : ℕ) [inst : NeZero d], ∀ a ∈ Set.Ioo 0 1, (Asymptotics.IsEquivalent Filter.atTop (fun (D : ℕ) => (SpectralPhaseTransitionGeneralizedHermiteLaw.hsNormSq (SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp d (MeasureTheory.Measure.dirac a) D)).toReal) fun (D : ℕ) => ↑d ^ (↑d / 2) * Polynomial.eval 3 (SpectralPhaseTransitionGeneralizedHermiteLaw.legendrePoly (d - 1)) / (4 * Real.pi * ↑D) ^ ((↑d - 1) / 2) * 2 ^ D) ∧ Polynomial.eval 3 (SpectralPhaseTransitionGeneralizedHermiteLaw.legendrePoly 0) = 1 ∧ Polynomial.eval 3 (SpectralPhaseTransitionGeneralizedHermiteLaw.legendrePoly 1) = 3 ∧ Polynomial.eval 3 (SpectralPhaseTransitionGeneralizedHermiteLaw.legendrePoly 2) = 13 ∧ Polynomial.eval 3 (SpectralPhaseTransitionGeneralizedHermiteLaw.legendrePoly 3) = 63",
+      "statement_sha256": "0ef3f49ce9710154c0f77f07e8bd2d9f4b3e05607a9642bb0c9b41055d3e8e0a",
+      "statement_typed": "∀ (d : ℕ) [inst : NeZero d], ∀ a ∈ Set.Ioo 0 1, (Asymptotics.IsEquivalent Filter.atTop (fun (D : ℕ) => (SpectralPhaseTransitionGeneralizedHermiteLaw.hsNormSq (SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp d (MeasureTheory.Measure.dirac a) D)).toReal) fun (D : ℕ) => (↑d : ℝ) ^ ((↑d : ℝ) / 2) * Polynomial.eval 3 (SpectralPhaseTransitionGeneralizedHermiteLaw.legendrePoly (d - 1)) / (4 * Real.pi * (↑D : ℝ)) ^ (((↑d : ℝ) - 1) / 2) * 2 ^ D) ∧ Polynomial.eval 3 (SpectralPhaseTransitionGeneralizedHermiteLaw.legendrePoly 0) = 1 ∧ Polynomial.eval 3 (SpectralPhaseTransitionGeneralizedHermiteLaw.legendrePoly 1) = 3 ∧ Polynomial.eval 3 (SpectralPhaseTransitionGeneralizedHermiteLaw.legendrePoly 2) = 13 ∧ Polynomial.eval 3 (SpectralPhaseTransitionGeneralizedHermiteLaw.legendrePoly 3) = 63"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_saturation",
+      "statement": "∀ (d : ℕ) [inst : NeZero d], ∀ a ∈ Set.Ioo 0 1, (∀ (k : ℕ), 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm d) 1 k ∧ (Asymptotics.IsEquivalent Filter.atTop (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d (MeasureTheory.Measure.dirac a) D k 1) fun (D : ℕ) => ↑d ^ (↑d / 2) * SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm d) 1 k / (4 * Real.pi * ↑D) ^ ((↑d - 1) / 2) * 2 ^ D) ∧ ∃ (qs : Polynomial ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.IsMixMinimizer (SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm d) 1 k qs ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm d qs = SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm d) 1 k ∧ (∀ (q : Polynomial ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.IsMixMinimizer (SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm d) 1 k q → q = qs) ∧ ∀ (q : ℕ → Polynomial ℝ), (∀ (D : ℕ), SpectralPhaseTransitionGeneralizedHermiteLaw.IsMixMinimizer (SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar d (MeasureTheory.Measure.dirac a) D) 1 k (q D)) → ∀ (j : ℕ), Filter.Tendsto (fun (D : ℕ) => (q D).coeff j) Filter.atTop (nhds (qs.coeff j))) ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm d) 1 0 = Polynomial.eval 3 (SpectralPhaseTransitionGeneralizedHermiteLaw.legendrePoly (d - 1)) ∧ (∀ (k : ℕ), d - 1 ≤ k → SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm d) 1 k = 2 ^ (d - 1) ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.IsMixMinimizer (SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm d) 1 k ((2 - Polynomial.X) ^ (d - 1))) ∧ (2 ≤ d → 2 ^ (d - 1) < Polynomial.eval 3 (SpectralPhaseTransitionGeneralizedHermiteLaw.legendrePoly (d - 1))) ∧ (d = 1 → 2 ^ (d - 1) = Polynomial.eval 3 (SpectralPhaseTransitionGeneralizedHermiteLaw.legendrePoly (d - 1)))",
+      "statement_sha256": "0266d1feac3fe14fdedb9966ca260dd11d654ea4dbef6b455bbd3362f84ef420",
+      "statement_typed": "∀ (d : ℕ) [inst : NeZero d], ∀ a ∈ Set.Ioo 0 1, (∀ (k : ℕ), 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm d) 1 k ∧ (Asymptotics.IsEquivalent Filter.atTop (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d (MeasureTheory.Measure.dirac a) D k 1) fun (D : ℕ) => (↑d : ℝ) ^ ((↑d : ℝ) / 2) * SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm d) 1 k / (4 * Real.pi * (↑D : ℝ)) ^ (((↑d : ℝ) - 1) / 2) * 2 ^ D) ∧ ∃ (qs : Polynomial ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.IsMixMinimizer (SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm d) 1 k qs ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm d qs = SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm d) 1 k ∧ (∀ (q : Polynomial ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.IsMixMinimizer (SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm d) 1 k q → q = qs) ∧ ∀ (q : ℕ → Polynomial ℝ), (∀ (D : ℕ), SpectralPhaseTransitionGeneralizedHermiteLaw.IsMixMinimizer (SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar d (MeasureTheory.Measure.dirac a) D) 1 k (q D)) → ∀ (j : ℕ), Filter.Tendsto (fun (D : ℕ) => ((q D).coeff : ℕ → ℝ) j) Filter.atTop (nhds ((qs.coeff : ℕ → ℝ) j))) ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm d) 1 0 = Polynomial.eval 3 (SpectralPhaseTransitionGeneralizedHermiteLaw.legendrePoly (d - 1)) ∧ (∀ (k : ℕ), d - 1 ≤ k → SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm d) 1 k = 2 ^ (d - 1) ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.IsMixMinimizer (SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm d) 1 k ((2 - Polynomial.X) ^ (d - 1))) ∧ (2 ≤ d → 2 ^ (d - 1) < Polynomial.eval 3 (SpectralPhaseTransitionGeneralizedHermiteLaw.legendrePoly (d - 1))) ∧ (d = 1 → 2 ^ (d - 1) = Polynomial.eval 3 (SpectralPhaseTransitionGeneralizedHermiteLaw.legendrePoly (d - 1)))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_variance_law",
+      "statement": "∀ (d : ℕ) [inst : NeZero d], ∀ a ∈ Set.Ioo 0 1, (∀ b ∈ Set.Ioo 0 1, ∀ (D₁ D₂ : ℕ), SpectralPhaseTransitionGeneralizedHermiteLaw.hsInner (SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp d (MeasureTheory.Measure.dirac a) D₁) (SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp d (MeasureTheory.Measure.dirac a) D₂) = SpectralPhaseTransitionGeneralizedHermiteLaw.hsInner (SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp d (MeasureTheory.Measure.dirac b) D₁) (SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp d (MeasureTheory.Measure.dirac b) D₂)) ∧ ∀ (P : Polynomial ℝ), Filter.Tendsto (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar d (MeasureTheory.Measure.dirac a) D P / (2 ^ D * ↑D ^ (-(↑d - 1) / 2))) Filter.atTop (nhds (SpectralPhaseTransitionGeneralizedHermiteLaw.dimConst d * SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm d P))",
+      "statement_sha256": "26933a3309ad3532fd1792bfabe87f5f3b91d86302ad4a9b9f27c9e3d77f8d24",
+      "statement_typed": "∀ (d : ℕ) [inst : NeZero d], ∀ a ∈ Set.Ioo 0 1, (∀ b ∈ Set.Ioo 0 1, ∀ (D₁ D₂ : ℕ), SpectralPhaseTransitionGeneralizedHermiteLaw.hsInner (SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp d (MeasureTheory.Measure.dirac a) D₁) (SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp d (MeasureTheory.Measure.dirac a) D₂) = SpectralPhaseTransitionGeneralizedHermiteLaw.hsInner (SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp d (MeasureTheory.Measure.dirac b) D₁) (SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp d (MeasureTheory.Measure.dirac b) D₂)) ∧ ∀ (P : Polynomial ℝ), Filter.Tendsto (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar d (MeasureTheory.Measure.dirac a) D P / (2 ^ D * (↑D : ℝ) ^ (-((↑d : ℝ) - 1) / 2))) Filter.atTop (nhds (SpectralPhaseTransitionGeneralizedHermiteLaw.dimConst d * SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm d P))"
+    },
+    {
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.shift_is_pure",
+      "statement": "∀ a ∈ Set.Ioo 0 1, a ≠ 1 / 2 → ContinuousLinearMap.adjoint (SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV a) * SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV a = 1 ∧ (∀ (h : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)), (∀ (n : ℕ), ∃ (u : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)), (SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV a ^ n) u = h) → h = 0) ∧ (∀ (r : ℕ) (h : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)), (ContinuousLinearMap.adjoint (SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV a)) (SpectralPhaseTransitionGeneralizedHermiteLaw.woldCoeff a r h) = 0) ∧ ∀ (h : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)), HasSum (fun (r : ℕ) => ‖SpectralPhaseTransitionGeneralizedHermiteLaw.woldCoeff a r h‖ ^ 2) (‖h‖ ^ 2)",
+      "statement_sha256": "38927a5213df12ee917580f31120803d54a59d2011df2592e779f2f154a8f82f",
+      "statement_typed": "∀ a ∈ Set.Ioo 0 1, a ≠ 1 / 2 → (ContinuousLinearMap.adjoint : (↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) →L[ℂ] ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)) → ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) →L[ℂ] ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)) (SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV a) * SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV a = 1 ∧ (∀ (h : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)), (∀ (n : ℕ), ∃ (u : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)), (SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV a ^ n : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) → ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)) u = h) → h = 0) ∧ (∀ (r : ℕ) (h : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)), ((ContinuousLinearMap.adjoint : (↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) →L[ℂ] ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)) → ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) →L[ℂ] ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)) (SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV a) : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) → ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)) (SpectralPhaseTransitionGeneralizedHermiteLaw.woldCoeff a r h) = 0) ∧ ∀ (h : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)), HasSum (fun (r : ℕ) => ‖SpectralPhaseTransitionGeneralizedHermiteLaw.woldCoeff a r h‖ ^ 2) (‖h‖ ^ 2)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.spectral_radius_identity",
+      "statement": "∀ (ν : MeasureTheory.Measure ℝ) [inst : MeasureTheory.IsProbabilityMeasure ν], ν (Set.Ioo 0 1) = 1 → spectralRadius ℂ (SpectralPhaseTransitionGeneralizedHermiteLaw.transferOp 0 ν) = max (ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν)) (SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν) ∧ (∀ (t : ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.essRadius (SpectralPhaseTransitionGeneralizedHermiteLaw.transferOp t ν) ≤ max 1 (SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν)) ∧ (∀ (t : ℝ), spectralRadius ℂ (SpectralPhaseTransitionGeneralizedHermiteLaw.transferOp t ν) ≤ max (ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν)) (SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν)) ∧ ∀ (d : ℕ) [inst_1 : NeZero d], Filter.limsup (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.hsNormSq (SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp d ν D) ^ (1 / ↑D)) Filter.atTop ≤ max (ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν)) (SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν) ^ 2",
+      "statement_sha256": "3a583ba3176c7a3964013fbe969de4b412044f9929b1f7486e5c2b60022ae74e",
+      "statement_typed": "∀ (ν : MeasureTheory.Measure ℝ) [inst : MeasureTheory.IsProbabilityMeasure ν], (ν : Set ℝ → ENNReal) (Set.Ioo 0 1) = 1 → spectralRadius ℂ (SpectralPhaseTransitionGeneralizedHermiteLaw.transferOp 0 ν) = max (ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν)) (SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν) ∧ (∀ (t : ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.essRadius (SpectralPhaseTransitionGeneralizedHermiteLaw.transferOp t ν) ≤ max 1 (SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν)) ∧ (∀ (t : ℝ), spectralRadius ℂ (SpectralPhaseTransitionGeneralizedHermiteLaw.transferOp t ν) ≤ max (ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν)) (SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν)) ∧ ∀ (d : ℕ) [inst_1 : NeZero d], Filter.limsup (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.hsNormSq (SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp d ν D) ^ (1 / (↑D : ℝ))) Filter.atTop ≤ max (ENNReal.ofReal (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν)) (SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius ν) ^ 2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_collapse",
+      "statement": "∀ (d : ℕ) [inst : NeZero d] (a ε : ℝ) (g : ℝ → ℝ) (p : ENNReal) (ν : MeasureTheory.Measure ℝ) [inst_1 : MeasureTheory.IsProbabilityMeasure ν], a ∈ Set.Ioo 0 1 → ε ∈ Set.Ioo 0 1 → SpectralPhaseTransitionGeneralizedHermiteLaw.IsUnitDensity g → 1 < p → MeasureTheory.MemLp g p SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure → ν = SpectralPhaseTransitionGeneralizedHermiteLaw.mixLaw ε (MeasureTheory.Measure.dirac a) g → SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν < √2 * ε → ∀ (k : ℕ) (H : Polynomial ℝ), Polynomial.eval 1 H = 1 → 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.superForm d a ε g) H k ∧ Filter.Tendsto (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D k H / ((2 * ε ^ 2) ^ D * ↑D ^ (-(↑d - 1) / 2))) Filter.atTop (nhds (SpectralPhaseTransitionGeneralizedHermiteLaw.dimConst d * SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.superForm d a ε g) H k)) ∧ (∃ (qs : Polynomial ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.IsMixMinimizer (SpectralPhaseTransitionGeneralizedHermiteLaw.superForm d a ε g) H k qs ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.superForm d a ε g (H * qs) = SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.superForm d a ε g) H k ∧ (∀ (q : Polynomial ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.IsMixMinimizer (SpectralPhaseTransitionGeneralizedHermiteLaw.superForm d a ε g) H k q → q = qs) ∧ ∀ (q : ℕ → Polynomial ℝ), (∀ (D : ℕ), SpectralPhaseTransitionGeneralizedHermiteLaw.IsMixMinimizer (SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar d ν D) H k (q D)) → ∀ (j : ℕ), Filter.Tendsto (fun (D : ℕ) => (q D).coeff j) Filter.atTop (nhds (qs.coeff j))) ∧ Filter.Tendsto (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D k H / SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D 0 H) Filter.atTop (nhds (SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.superForm d a ε g) H k / SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.superForm d a ε g) H 0)) ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.superForm d a ε g) H k / SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.superForm d a ε g) H 0 ∈ Set.Ioc 0 1",
+      "statement_sha256": "0def006ca194c7127a575b6cd42adc1b0f0721aefce5ba1e1be6cdb00ea17079",
+      "statement_typed": "∀ (d : ℕ) [inst : NeZero d] (a ε : ℝ) (g : ℝ → ℝ) (p : ENNReal) (ν : MeasureTheory.Measure ℝ) [inst_1 : MeasureTheory.IsProbabilityMeasure ν], a ∈ Set.Ioo 0 1 → ε ∈ Set.Ioo 0 1 → SpectralPhaseTransitionGeneralizedHermiteLaw.IsUnitDensity g → 1 < p → MeasureTheory.MemLp g p SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure → ν = SpectralPhaseTransitionGeneralizedHermiteLaw.mixLaw ε (MeasureTheory.Measure.dirac a) g → SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν < √2 * ε → ∀ (k : ℕ) (H : Polynomial ℝ), Polynomial.eval 1 H = 1 → 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.superForm d a ε g) H k ∧ Filter.Tendsto (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D k H / ((2 * ε ^ 2) ^ D * (↑D : ℝ) ^ (-((↑d : ℝ) - 1) / 2))) Filter.atTop (nhds (SpectralPhaseTransitionGeneralizedHermiteLaw.dimConst d * SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.superForm d a ε g) H k)) ∧ (∃ (qs : Polynomial ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.IsMixMinimizer (SpectralPhaseTransitionGeneralizedHermiteLaw.superForm d a ε g) H k qs ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.superForm d a ε g (H * qs) = SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.superForm d a ε g) H k ∧ (∀ (q : Polynomial ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.IsMixMinimizer (SpectralPhaseTransitionGeneralizedHermiteLaw.superForm d a ε g) H k q → q = qs) ∧ ∀ (q : ℕ → Polynomial ℝ), (∀ (D : ℕ), SpectralPhaseTransitionGeneralizedHermiteLaw.IsMixMinimizer (SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar d ν D) H k (q D)) → ∀ (j : ℕ), Filter.Tendsto (fun (D : ℕ) => ((q D).coeff : ℕ → ℝ) j) Filter.atTop (nhds ((qs.coeff : ℕ → ℝ) j))) ∧ Filter.Tendsto (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D k H / SpectralPhaseTransitionGeneralizedHermiteLaw.depthVar d ν D 0 H) Filter.atTop (nhds (SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.superForm d a ε g) H k / SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.superForm d a ε g) H 0)) ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.superForm d a ε g) H k / SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin (SpectralPhaseTransitionGeneralizedHermiteLaw.superForm d a ε g) H 0 ∈ Set.Ioc 0 1"
+    },
+    {
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_iff",
+      "statement": "∀ (a ε : ℝ) (g : ℝ → ℝ), a ∈ Set.Ioo 0 1 → ε ∈ Set.Ioo 0 1 → SpectralPhaseTransitionGeneralizedHermiteLaw.IsUnitDensity g → (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor (SpectralPhaseTransitionGeneralizedHermiteLaw.mixLaw ε (MeasureTheory.Measure.dirac a) g) < √2 * ε ↔ a ≠ 1 / 2 ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.criticalWeight a g < ε)",
+      "statement_sha256": "642bfaada63915dab2b592c432dcd3e9395387ae575e669ff3275f9e93ae3acd"
+    },
+    {
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_scattering",
+      "statement": "∀ (a ε : ℝ) (g : ℝ → ℝ) (p : ENNReal) (ν : MeasureTheory.Measure ℝ) [inst : MeasureTheory.IsProbabilityMeasure ν], a ∈ Set.Ioo 0 1 → ε ∈ Set.Ioo 0 1 → SpectralPhaseTransitionGeneralizedHermiteLaw.IsUnitDensity g → 1 < p → MeasureTheory.MemLp g p SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure → ν = SpectralPhaseTransitionGeneralizedHermiteLaw.mixLaw ε (MeasureTheory.Measure.dirac a) g → SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν < √2 * ε → (∃ τ ∈ Set.Ioo 0 1, (fun (n : ℕ) => ‖SpectralPhaseTransitionGeneralizedHermiteLaw.scatterTerm a ε g n‖) =O[Filter.atTop] fun (n : ℕ) => τ ^ n) ∧ (Summable fun (r : ℕ) => ‖SpectralPhaseTransitionGeneralizedHermiteLaw.woldCoeff a r SpectralPhaseTransitionGeneralizedHermiteLaw.gapSeed‖) ∧ (Summable fun (i : ℕ × ℕ) => ‖SpectralPhaseTransitionGeneralizedHermiteLaw.woldCoeff a i.2 (SpectralPhaseTransitionGeneralizedHermiteLaw.scatterTerm a ε g i.1)‖) ∧ Continuous (SpectralPhaseTransitionGeneralizedHermiteLaw.woldProfile a ε g) ∧ Function.Periodic (SpectralPhaseTransitionGeneralizedHermiteLaw.woldProfile a ε g) (2 * Real.pi) ∧ (∀ (θ : ℝ), (ContinuousLinearMap.adjoint (SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV a)) (SpectralPhaseTransitionGeneralizedHermiteLaw.woldProfile a ε g θ) = 0) ∧ (∀ (θ : ℝ), ‖SpectralPhaseTransitionGeneralizedHermiteLaw.woldProfile a ε g (-θ)‖ ^ 2 = ‖SpectralPhaseTransitionGeneralizedHermiteLaw.woldProfile a ε g θ‖ ^ 2) ∧ 1 < (2 * Real.pi)⁻¹ * ∫ (θ : ℝ) in -Real.pi..Real.pi, ‖SpectralPhaseTransitionGeneralizedHermiteLaw.woldProfile a ε g θ‖ ^ 2 ∧ Filter.Tendsto (fun (n : ℕ) => (SpectralPhaseTransitionGeneralizedHermiteLaw.hsNormSq (SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp 1 ν n)).toReal / (2 * ε ^ 2) ^ n) Filter.atTop (nhds ((2 * Real.pi)⁻¹ * ∫ (θ : ℝ) in -Real.pi..Real.pi, ‖SpectralPhaseTransitionGeneralizedHermiteLaw.woldProfile a ε g θ‖ ^ 2))",
+      "statement_sha256": "86d183cd9af2b92822169d49f5a48194e05ee173d000e545c6171141e40131aa",
+      "statement_typed": "∀ (a ε : ℝ) (g : ℝ → ℝ) (p : ENNReal) (ν : MeasureTheory.Measure ℝ) [inst : MeasureTheory.IsProbabilityMeasure ν], a ∈ Set.Ioo 0 1 → ε ∈ Set.Ioo 0 1 → SpectralPhaseTransitionGeneralizedHermiteLaw.IsUnitDensity g → 1 < p → MeasureTheory.MemLp g p SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure → ν = SpectralPhaseTransitionGeneralizedHermiteLaw.mixLaw ε (MeasureTheory.Measure.dirac a) g → SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν < √2 * ε → (∃ τ ∈ Set.Ioo 0 1, (fun (n : ℕ) => ‖SpectralPhaseTransitionGeneralizedHermiteLaw.scatterTerm a ε g n‖) =O[Filter.atTop] fun (n : ℕ) => τ ^ n) ∧ (Summable fun (r : ℕ) => ‖SpectralPhaseTransitionGeneralizedHermiteLaw.woldCoeff a r SpectralPhaseTransitionGeneralizedHermiteLaw.gapSeed‖) ∧ (Summable fun (i : ℕ × ℕ) => ‖SpectralPhaseTransitionGeneralizedHermiteLaw.woldCoeff a i.2 (SpectralPhaseTransitionGeneralizedHermiteLaw.scatterTerm a ε g i.1)‖) ∧ Continuous (SpectralPhaseTransitionGeneralizedHermiteLaw.woldProfile a ε g) ∧ Function.Periodic (SpectralPhaseTransitionGeneralizedHermiteLaw.woldProfile a ε g) (2 * Real.pi) ∧ (∀ (θ : ℝ), ((ContinuousLinearMap.adjoint : (↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) →L[ℂ] ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)) → ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) →L[ℂ] ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)) (SpectralPhaseTransitionGeneralizedHermiteLaw.shiftV a) : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) → ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)) (SpectralPhaseTransitionGeneralizedHermiteLaw.woldProfile a ε g θ) = 0) ∧ (∀ (θ : ℝ), ‖SpectralPhaseTransitionGeneralizedHermiteLaw.woldProfile a ε g (-θ)‖ ^ 2 = ‖SpectralPhaseTransitionGeneralizedHermiteLaw.woldProfile a ε g θ‖ ^ 2) ∧ 1 < (2 * Real.pi)⁻¹ * ∫ (θ : ℝ) in -Real.pi..Real.pi, ‖SpectralPhaseTransitionGeneralizedHermiteLaw.woldProfile a ε g θ‖ ^ 2 ∧ Filter.Tendsto (fun (n : ℕ) => (SpectralPhaseTransitionGeneralizedHermiteLaw.hsNormSq (SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp 1 ν n)).toReal / (2 * ε ^ 2) ^ n) Filter.atTop (nhds ((2 * Real.pi)⁻¹ * ∫ (θ : ℝ) in -Real.pi..Real.pi, ‖SpectralPhaseTransitionGeneralizedHermiteLaw.woldProfile a ε g θ‖ ^ 2))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_variance_law",
+      "statement": "∀ (d : ℕ) [inst : NeZero d] (a ε : ℝ) (g : ℝ → ℝ) (p : ENNReal) (ν : MeasureTheory.Measure ℝ) [inst_1 : MeasureTheory.IsProbabilityMeasure ν], a ∈ Set.Ioo 0 1 → ε ∈ Set.Ioo 0 1 → SpectralPhaseTransitionGeneralizedHermiteLaw.IsUnitDensity g → 1 < p → MeasureTheory.MemLp g p SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure → ν = SpectralPhaseTransitionGeneralizedHermiteLaw.mixLaw ε (MeasureTheory.Measure.dirac a) g → SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν < √2 * ε → ∀ (P : Polynomial ℝ), Filter.Tendsto (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar d ν D P / ((2 * ε ^ 2) ^ D * ↑D ^ (-(↑d - 1) / 2))) Filter.atTop (nhds (SpectralPhaseTransitionGeneralizedHermiteLaw.dimConst d * SpectralPhaseTransitionGeneralizedHermiteLaw.superForm d a ε g P))",
+      "statement_sha256": "c80ce45bf1a5715492da665c9102490dd4cd2f3c701f3fd7805f320d60f5e043",
+      "statement_typed": "∀ (d : ℕ) [inst : NeZero d] (a ε : ℝ) (g : ℝ → ℝ) (p : ENNReal) (ν : MeasureTheory.Measure ℝ) [inst_1 : MeasureTheory.IsProbabilityMeasure ν], a ∈ Set.Ioo 0 1 → ε ∈ Set.Ioo 0 1 → SpectralPhaseTransitionGeneralizedHermiteLaw.IsUnitDensity g → 1 < p → MeasureTheory.MemLp g p SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure → ν = SpectralPhaseTransitionGeneralizedHermiteLaw.mixLaw ε (MeasureTheory.Measure.dirac a) g → SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν < √2 * ε → ∀ (P : Polynomial ℝ), Filter.Tendsto (fun (D : ℕ) => SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar d ν D P / ((2 * ε ^ 2) ^ D * (↑D : ℝ) ^ (-((↑d : ℝ) - 1) / 2))) Filter.atTop (nhds (SpectralPhaseTransitionGeneralizedHermiteLaw.dimConst d * SpectralPhaseTransitionGeneralizedHermiteLaw.superForm d a ε g P))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup",
+      "statement": "∀ (ν : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure ν], ν (Set.Ioo 0 1) = 1 → (1 < SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν ≤ √2) ∧ MeasureTheory.IsProbabilityMeasure (SpectralPhaseTransitionGeneralizedHermiteLaw.tiltedLaw ν) ∧ (SpectralPhaseTransitionGeneralizedHermiteLaw.tiltedLaw ν) (Set.Ico 0 1 ×ˢ Set.Ioo 0 1) = 1 ∧ (∀ (G : ℝ × ℝ → ℝ), Measurable G → (∃ (c : ℝ), ∀ (p : ℝ × ℝ), |G p| ≤ c) → ∫ (p : ℝ × ℝ), G p ∂SpectralPhaseTransitionGeneralizedHermiteLaw.tiltedLaw ν = (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν)⁻¹ * ∫ (v : ℝ), √v * G (0, v) + √(1 - v) * G (v, 1 - v) ∂ν) ∧ MeasureTheory.MemLp (fun (p : ℝ × ℝ) => -Real.log p.2) 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.tiltedLaw ν) ∧ 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.meanLog ν ∧ (∃! μ' : MeasureTheory.Measure ℝ, SpectralPhaseTransitionGeneralizedHermiteLaw.IsStationary ν μ') ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.IsStationary ν (SpectralPhaseTransitionGeneralizedHermiteLaw.stationaryLaw ν) ∧ (ν ≠ MeasureTheory.Measure.dirac (1 / 2) → 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.varLog ν ∧ 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.gapConst ν ∧ ∀ (d : ℕ) [inst : NeZero d], (SpectralPhaseTransitionGeneralizedHermiteLaw.covMatrix d ν).det = SpectralPhaseTransitionGeneralizedHermiteLaw.varLog ν / ↑d * ((SpectralPhaseTransitionGeneralizedHermiteLaw.varLog ν + SpectralPhaseTransitionGeneralizedHermiteLaw.meanLog ν ^ 2) / ↑d) ^ (d - 1) ∧ 0 < (SpectralPhaseTransitionGeneralizedHermiteLaw.covMatrix d ν).det)",
+      "statement_sha256": "58f1a9d6212e72cda0105686fae7a90bcaddde3fbf7e33dd1916f757fb94127e",
+      "statement_typed": "∀ (ν : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure ν], (ν : Set ℝ → ENNReal) (Set.Ioo 0 1) = 1 → (1 < SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν ≤ √2) ∧ MeasureTheory.IsProbabilityMeasure (SpectralPhaseTransitionGeneralizedHermiteLaw.tiltedLaw ν) ∧ (SpectralPhaseTransitionGeneralizedHermiteLaw.tiltedLaw ν : Set (ℝ × ℝ) → ENNReal) (Set.Ico 0 1 ×ˢ Set.Ioo 0 1) = 1 ∧ (∀ (G : ℝ × ℝ → ℝ), Measurable G → (∃ (c : ℝ), ∀ (p : ℝ × ℝ), |G p| ≤ c) → ∫ (p : ℝ × ℝ), G p ∂SpectralPhaseTransitionGeneralizedHermiteLaw.tiltedLaw ν = (SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor ν)⁻¹ * ∫ (v : ℝ), √v * G (0, v) + √(1 - v) * G (v, 1 - v) ∂ν) ∧ MeasureTheory.MemLp (fun (p : ℝ × ℝ) => -Real.log p.2) 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.tiltedLaw ν) ∧ 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.meanLog ν ∧ (∃! μ' : MeasureTheory.Measure ℝ, SpectralPhaseTransitionGeneralizedHermiteLaw.IsStationary ν μ') ∧ SpectralPhaseTransitionGeneralizedHermiteLaw.IsStationary ν (SpectralPhaseTransitionGeneralizedHermiteLaw.stationaryLaw ν) ∧ (ν ≠ MeasureTheory.Measure.dirac (1 / 2) → 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.varLog ν ∧ 0 < SpectralPhaseTransitionGeneralizedHermiteLaw.gapConst ν ∧ ∀ (d : ℕ) [inst : NeZero d], (SpectralPhaseTransitionGeneralizedHermiteLaw.covMatrix d ν).det = SpectralPhaseTransitionGeneralizedHermiteLaw.varLog ν / (↑d : ℝ) * ((SpectralPhaseTransitionGeneralizedHermiteLaw.varLog ν + SpectralPhaseTransitionGeneralizedHermiteLaw.meanLog ν ^ 2) / (↑d : ℝ)) ^ (d - 1) ∧ 0 < (SpectralPhaseTransitionGeneralizedHermiteLaw.covMatrix d ν).det)"
+    },
+    {
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.transfer_operator_setup",
+      "statement": "∀ (m : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure m], m (Set.Ioo 0 1)ᶜ = 0 → (∀ (t : ℝ) (h : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure)), (∀ᵐ (x : ℝ) ∂SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure, MeasureTheory.Integrable (SpectralPhaseTransitionGeneralizedHermiteLaw.branchValue t (↑↑h) x) m) ∧ ↑↑((SpectralPhaseTransitionGeneralizedHermiteLaw.transferOp t m) h) =ᵐ[SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure] fun (x : ℝ) => ∫ (v : ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.branchValue t (↑↑h) x v ∂m) ∧ ∀ (g : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)), (∀ᵐ (p : ℝ × ℝ) ∂SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure, MeasureTheory.Integrable (SpectralPhaseTransitionGeneralizedHermiteLaw.stripValue (↑↑g) p) m) ∧ ↑↑((SpectralPhaseTransitionGeneralizedHermiteLaw.stripOp m) g) =ᵐ[SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure] fun (p : ℝ × ℝ) => ∫ (v : ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.stripValue (↑↑g) p v ∂m",
+      "statement_sha256": "0f0cc28193b5d8dd5acecf6d01c3f2f8773c0f3e5414cc693fd1577c8d1a72f5",
+      "statement_typed": "∀ (m : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure m], (m : Set ℝ → ENNReal) (Set.Ioo 0 1)ᶜ = 0 → (∀ (t : ℝ) (h : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure)), (∀ᵐ (x : ℝ) ∂SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure, MeasureTheory.Integrable (SpectralPhaseTransitionGeneralizedHermiteLaw.branchValue t (↑(↑h : ℝ →ₘ[SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure] ℂ) : ℝ → ℂ) x) m) ∧ (↑(↑((SpectralPhaseTransitionGeneralizedHermiteLaw.transferOp t m : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure) → ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure)) h) : ℝ →ₘ[SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure] ℂ) : ℝ → ℂ) =ᵐ[SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure] fun (x : ℝ) => ∫ (v : ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.branchValue t (↑(↑h : ℝ →ₘ[SpectralPhaseTransitionGeneralizedHermiteLaw.unitMeasure] ℂ) : ℝ → ℂ) x v ∂m) ∧ ∀ (g : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)), (∀ᵐ (p : ℝ × ℝ) ∂SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure, MeasureTheory.Integrable (SpectralPhaseTransitionGeneralizedHermiteLaw.stripValue (↑(↑g : ℝ × ℝ →ₘ[SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure] ℂ) : ℝ × ℝ → ℂ) p) m) ∧ (↑(↑((SpectralPhaseTransitionGeneralizedHermiteLaw.stripOp m : ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure) → ↥(MeasureTheory.Lp ℂ 2 SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure)) g) : ℝ × ℝ →ₘ[SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure] ℂ) : ℝ × ℝ → ℂ) =ᵐ[SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure] fun (p : ℝ × ℝ) => ∫ (v : ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.stripValue (↑(↑g : ℝ × ℝ →ₘ[SpectralPhaseTransitionGeneralizedHermiteLaw.stripMeasure] ℂ) : ℝ × ℝ → ℂ) p v ∂m"
+    },
+    {
+      "name": "SpectralPhaseTransitionGeneralizedHermiteLaw.white_noise_variance",
+      "statement": "∀ (d : ℕ) [inst : NeZero d] (ν : MeasureTheory.Measure ℝ) [inst_1 : MeasureTheory.IsProbabilityMeasure ν], ν (Set.Ioo 0 1) = 1 → ∀ (D : ℕ) (P : Polynomial ℝ), ∃ (K : (Fin d → ℝ) → (Fin d → ℝ) → ℝ), MeasureTheory.MemLp (fun (p : (Fin d → ℝ) × (Fin d → ℝ)) => K p.1 p.2) 2 ((SpectralPhaseTransitionGeneralizedHermiteLaw.cube d).prod (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d)) ∧ (∀ (h : ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d))), ↑↑((SpectralPhaseTransitionGeneralizedHermiteLaw.shiftComb d ν D P) h) =ᵐ[SpectralPhaseTransitionGeneralizedHermiteLaw.cube d] fun (x : Fin d → ℝ) => ∫ (y : Fin d → ℝ), K x y * ↑↑h y ∂SpectralPhaseTransitionGeneralizedHermiteLaw.cube d) ∧ ∀ (Ω : Type u) [inst_2 : MeasurableSpace Ω] (Pr : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure Pr] (W : ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d)) → Ω → ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.IsWhiteNoise Pr W → ∀ (fTrue : ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d))) (n σ : ℝ), 0 < n → 0 ≤ σ → ∫ (x : Fin d → ℝ), ProbabilityTheory.variance (fun (ω : Ω) => inner ℝ fTrue (SpectralPhaseTransitionGeneralizedHermiteLaw.classOf (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d) (K x)) + σ / √n * W (SpectralPhaseTransitionGeneralizedHermiteLaw.classOf (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d) (K x)) ω) Pr ∂SpectralPhaseTransitionGeneralizedHermiteLaw.cube d = σ ^ 2 / n * SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar d ν D P",
+      "statement_sha256": "d66ac5e6ca18466dd205adc2ae423ff159717a7bd8467f1f4b5eaed48fe42123",
+      "statement_typed": "∀ (d : ℕ) [inst : NeZero d] (ν : MeasureTheory.Measure ℝ) [inst_1 : MeasureTheory.IsProbabilityMeasure ν], (ν : Set ℝ → ENNReal) (Set.Ioo 0 1) = 1 → ∀ (D : ℕ) (P : Polynomial ℝ), ∃ (K : (Fin d → ℝ) → (Fin d → ℝ) → ℝ), MeasureTheory.MemLp (fun (p : (Fin d → ℝ) × (Fin d → ℝ)) => K p.1 p.2) 2 ((SpectralPhaseTransitionGeneralizedHermiteLaw.cube d).prod (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d)) ∧ (∀ (h : ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d))), (↑(↑((SpectralPhaseTransitionGeneralizedHermiteLaw.shiftComb d ν D P : ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d)) → ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d))) h) : (Fin d → ℝ) →ₘ[SpectralPhaseTransitionGeneralizedHermiteLaw.cube d] ℝ) : (Fin d → ℝ) → ℝ) =ᵐ[SpectralPhaseTransitionGeneralizedHermiteLaw.cube d] fun (x : Fin d → ℝ) => ∫ (y : Fin d → ℝ), K x y * (↑(↑h : (Fin d → ℝ) →ₘ[SpectralPhaseTransitionGeneralizedHermiteLaw.cube d] ℝ) : (Fin d → ℝ) → ℝ) y ∂SpectralPhaseTransitionGeneralizedHermiteLaw.cube d) ∧ ∀ (Ω : Type u) [inst_2 : MeasurableSpace Ω] (Pr : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure Pr] (W : ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d)) → Ω → ℝ), SpectralPhaseTransitionGeneralizedHermiteLaw.IsWhiteNoise Pr W → ∀ (fTrue : ↥(MeasureTheory.Lp ℝ 2 (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d))) (n σ : ℝ), 0 < n → 0 ≤ σ → ∫ (x : Fin d → ℝ), ProbabilityTheory.variance (fun (ω : Ω) => inner ℝ fTrue (SpectralPhaseTransitionGeneralizedHermiteLaw.classOf (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d) (K x)) + σ / √n * W (SpectralPhaseTransitionGeneralizedHermiteLaw.classOf (SpectralPhaseTransitionGeneralizedHermiteLaw.cube d) (K x)) ω) Pr ∂SpectralPhaseTransitionGeneralizedHermiteLaw.cube d = σ ^ 2 / n * SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar d ν D P"
+    }
+  ]
+}

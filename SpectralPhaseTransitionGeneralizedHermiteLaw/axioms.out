@@ -1,0 +1,2466 @@
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Controls.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Controls.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Controls.opNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Controls.pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Represents.integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Represents.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.X_add_one_notMem_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.X_mem_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.X_notMem_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.acMass_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.acMass_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.ae_strip_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.atomForm_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.atomForm_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.beyond_singular_mass_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.branchValue_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.branchValue_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.branchValue_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.circleForm_X' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.circleForm_X_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.classOf_not_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.classOf_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.classOf_one_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.clmOf_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.clmOf_double' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.coeFn_coordVec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.const_mem_leafConstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.coord_notMem_leafConstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.covMatrix_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.covMatrix_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.criticalWeight_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.criticalWeight_quarter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.cube_outside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.cube_quarter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.cutBox_sides' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.cutBox_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.densityLaw_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.densityLaw_one_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.densitySq_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.densitySq_half_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.depthVar_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.depthVar_root_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.dimConst_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.dimConst_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.essRadius_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.essRadius_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.essSpectrum_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.essSpectrum_zero_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.fifth_prob_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.fixed_weight_price_nonvacuous' does not depend on any axioms
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.forestOp_zero_mean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.forestOp_zero_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.forestVar_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.forestVar_root_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.forest_operator_setup_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.forest_optimal_depth_mixing_variance_synthesis_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.gapConst_fifth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.gapConst_fifth_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.gapSeed_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.gapSeed_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.gap_fixed_weights_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.gap_mixing_gain_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.gap_optimal_polynomial_limit_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.gap_stationary_density_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.gap_variance_law_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.genHermite_characterization_nonvacuous' does not depend on any axioms
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.genHermite_multiplicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.genHermite_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.genHermite_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.growthFactor_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.growthFactor_half_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.half_singular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.half_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.headline_gap_case' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.headline_pure_atom_case' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.headline_supercritical_case' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.hermiteConst_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.hermiteConst_one_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.hermiteConst_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.hsInner_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.hsInner_opposite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.hsNormSq_identity_line' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.hsNormSq_identity_plane' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.hsNormSq_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.isMixMinimizer_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.isStationary_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.isUnitDensity_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.isWhiteNoise_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.laguerre_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.laguerre_parameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.leadValue_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.leadValue_simple_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.leafProj_coord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.leafProj_fixes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.legendrePoly_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.legendrePoly_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.legendrePoly_two_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.limitCoeff_top_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.limitCoeff_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.meanLog_fifth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.meanLog_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.meanLog_half_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.mem_leaf_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.mirrorLaw_third' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.mirrorLaw_third_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.mixLaw_atom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.mixLaw_atom_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.mixLaw_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.mixLaw_uniform_prob' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.mixMin_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.mixMin_square_constants' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.nodeBox_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.nodeBox_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.nodeLaw_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.nodeLaw_not_fixed_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.notMem_leaf_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.not_isStationary_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.not_isUnitDensity_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.oneVec_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.one_not_isMixMinimizer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.optimal_mixture_unique_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.pure_atom_legendre_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.pure_atom_saturation_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.pure_atom_variance_law_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.realChoose_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.realChoose_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.rootFactor_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.rootFactor_two_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.rootMultiplicity_one'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.scatterTerm_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.scatterTerm_no_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.seedFun_eq_ofReal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.seqSpace_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.shiftComb_X' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.shiftComb_one_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.shiftV_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.shiftV_endpoint_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.shift_is_pure_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.singularRadius_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.singularRadius_half_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.singularRadius_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.spectral_radius_identity_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.sqrt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.sqrt_two_inv_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.statDensity_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.statDensity_half_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.stationaryLaw_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.stationaryLaw_half_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.stripMeasure_box' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.stripMeasure_outside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.stripOp_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.stripOp_endpoint_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.stripOp_unit_gapSeed_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.stripValue_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.stripValue_lower_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.superForm_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.superForm_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.supercritical_collapse_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.supercritical_example' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.supercritical_iff_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.supercritical_scattering_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.supercritical_variance_law_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.tiltedLaw_fifth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.tiltedLaw_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.tiltedLaw_half_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.tilted_law_setup_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.transferOp_eigenvector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.transferOp_half_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.transferOp_zero_measure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.transfer_operator_setup_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.treeLaw_no_other_cut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.treeLaw_node' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.unitMeasure_left_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.unitMeasure_ne_dirac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.unitMeasure_outside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.unitMeasure_singularPart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.unit_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.unit_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.unit_prob_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.varLog_dirac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.varLog_fifth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.varLog_fifth_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.varLog_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.white_noise_variance_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.woldCoeff_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.woldCoeff_endpoint_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.woldProfile_endpoint_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.woldProfile_no_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.woldSum_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.woldSum_endpoint_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.woldSum_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.wold_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.Sanity.zero_not_isWhiteNoise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.SectionBound.branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.SectionBound.norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.SectionBound.step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.absolute_vector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.acMass_not_countable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.adjoint_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.adjoint_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.adjoint_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.adjugate_vector_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.admissible_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.ae_mem_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.ae_mem_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.ae_square_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.ae_tiltedLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.ae_unit_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.ae_unit_of_prob' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.affineIter_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.affineIter_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.affine_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.angleAverage_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.angleAverage_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.angle_energy_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.angle_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.angle_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.angles_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.angular_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.angular_frequency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.angular_plancherel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atomAmplitude_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atomCounts_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atomDensity_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm_legendre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atomForm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atomMoment_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atomPoint_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atomPoint_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atomPoint_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atom_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atom_candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atom_candidate_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atom_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atom_denom_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atom_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atom_equivalent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atom_eval_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atom_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atom_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atom_integral_box' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atom_limit_saturation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atom_limit_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atom_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atom_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atom_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atom_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atom_strict_improvement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atom_summation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.atom_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.average_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.average_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.average_norm_lintegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.average_real_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.average_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.axisMean_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.axisMean_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.axisMean_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.axisMean_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.axisMean_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.axisMean_power_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.axisMean_succ_complex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.axisProduct_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.axis_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.balancing_rates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.basis_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.beyond_singular_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.block_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.block_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.block_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.bounded_ae_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.boxVol_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.boxVol_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.boxVol_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.boxVol_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.box_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.branchValue_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.branch_ae_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.branch_domination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.branch_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.branch_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.branch_lintegral_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.branch_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.cellKernel_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.cellKernel_memLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.cellKernel_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.cellVec_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.cellWeight_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.cell_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.cell_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.cell_row_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.cell_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.central_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.central_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.central_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.central_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.central_functional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.central_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.central_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.central_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.central_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.central_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.childPhase_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.childPhase_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.childPhase_rigid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.child_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.child_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.child_phase_exp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.child_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.choose_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.circleEval_memLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.circleForm_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.circleForm_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.circle_primitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.circle_recurrence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.classOf_eq_toLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.clmOf_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.coeFn_classOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.coeFn_gapSeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.coeFn_oneVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.coeFn_unitOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.coeff_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.coeff_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.coeff_family_decay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.coeff_le_adjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.coeff_le_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.coeff_moment_decay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.collapse_of_variance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.comb_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.comb_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.compact_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.compact_of_evaluations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.compact_oscillation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.compact_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.compact_remainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.complex_transfer_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.conditional_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.constrained_adjugate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.constrained_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.continued_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.continued_axisMean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.continued_child' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.continued_forest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.continued_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.continued_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.continued_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.continued_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.continuous_charFun_Lp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.continuous_circleDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.controls_central' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.controls_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.corner_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.corner_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.corner_preimages' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.corner_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.corners_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.corners_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.countPair_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.countable_child_phase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.countable_orthonormal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.countsScale_bump' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.covariance_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.covariance_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.covariance_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.covariance_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.covariance_entry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.covariance_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.covariance_inverse_mean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.covariance_posDef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.covariance_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.cube_pair_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.cube_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.cutTest_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.cut_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.cut_integral_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.cut_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.cutoff_domination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.cutoff_resolvent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.cutoff_resolvent_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.cutoff_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.densityLaw_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.densityLaw_prob' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.density_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.density_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.density_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.depthGram_entry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.depth_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.det_scalar_sub_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.dimConst_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.dimConst_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.dirac_forest_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.dirac_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.dirac_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.dominant_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.edgeCharge_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.edgeWeight_away' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.edgeWeight_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.edgeWeight_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.edge_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.edge_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.eigenvalue_le_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.endpointTest_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.endpoint_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.energy_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.energy_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.enorm_cpow_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.enorm_sqrt_inv_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.envelope_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.envelope_edge_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.envelope_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.envelope_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.envelope_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.envelope_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.envelope_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.equal_of_real_tests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.equivalent_of_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.essential_le_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.essential_radius_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.exists_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.exists_branchOp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.exists_edgeCharge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.exists_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.exists_whiteNoise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.explicit_law_beyond_singular_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.exponent_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.extend_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.exterior_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.exterior_of_block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.factorial_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.fiberPair_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.fiber_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.fixed_of_equivalents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.fixed_weight_price' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.forestKernel_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.forestOp_zero_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar_eq_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.forestVar_zero_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.forest_axisMean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.forest_expectation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.forest_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.forest_inner_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.forest_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.forest_minimum_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.forest_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.forest_one_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.forest_one_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.forest_operator_setup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.forest_optimal_depth_mixing_variance_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.forest_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.forest_overlap_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.forest_row_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.forest_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.fourier_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.frequency_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.frequency_radius_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gain_of_equivalents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gammaHalf_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gamma_descending' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gamma_rising' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gapAmplitude_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gapJoint_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gapJoint_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gapJoint_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gapJoint_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gapJoint_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gapLift_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gapLift_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gapRate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gapRate_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gapScale_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gapScale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gapScale_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gapScale_strict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gapSeed_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gapTest_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gapTest_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gapTest_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gapWeight_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gapWeight_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gap_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gap_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gap_fixed_weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gap_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gap_mixing_gain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gap_optimal_polynomial_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gap_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gap_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gap_stationary_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gap_variance_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gaussVec_orthonormal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gauss_eval_indep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gauss_eval_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gauss_eval_memLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gaussian_even_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gaussian_odd_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gaussian_translate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gaussian_vector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gaussian_volume_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gaussian_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.genHermite_characterization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.geometric_interpolation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gram_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gram_of_exterior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gram_of_moments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gram_of_pair_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.gram_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor_dirac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor_mirror' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor_mixLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.growthFactor_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.growth_le_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.growth_mem_spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.growth_remainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.half_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.half_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst_zero_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteConst_zero_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteGram_det' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.hermiteGram_entry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.hermite_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.hermite_column_diag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.hermite_column_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.hermite_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.hermite_monic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.hermite_monomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.hermite_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.hermite_orthogonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.hermite_top_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.hsInner_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.hsNormSq_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.hsNormSq_of_basis_sums' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.hsNormSq_rankOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.hs_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.imaginary_power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.inner_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.inner_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.inner_oneVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.inner_vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.integrable_branchValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.integrable_cutTest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.integrable_edgeCharge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.integrable_gaussian_poly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.integrable_gaussian_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.integrable_leafProj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.integrable_poly_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.integrable_pullTest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.integrable_sqrt_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.integrable_sqrt_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.integrable_test_re' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.integral_affine_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.integral_affine_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.integral_affine_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.integral_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.integral_branchValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.integral_test_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.integral_tiltedLaw_dirac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.integral_verticalSq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.integrated_level' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.integrated_noise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.interval_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.interval_rescale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.inv_sqrt_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.inverse_mod_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.isMixMinimizer_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.isProbabilityMeasure_tiltedLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.isProbabilityMeasure_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.isStationary_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.iterate_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.iterate_transform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.jointMoment_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.jointMoment_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.jointMoment_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.jointMoment_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.jointProfile_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.jointProfile_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.jointProfile_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.jointProfile_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.jointProfile_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.jointProfile_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.joint_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.joint_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.kernelMap_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.kernelMap_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.kernel_basis_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.kernel_pair_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.kernel_row_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.kernel_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.lagCoeff_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.lagCoeff_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.lagCoeff_sum_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.lagCoeff_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.laplace_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.leadValue_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.leadValue_mul_root_power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.leading_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.leading_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.leading_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.leafConstant_repr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.leafProj_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.leafProj_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.leaf_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.leaf_index' depends on axioms: [propext, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.leaf_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.leaf_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.leaf_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.legendre_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.legendre_recurrence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.legendre_three_values' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.legendre_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.lengthWave_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.length_multiplier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.level_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.lifted_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.lintegral_axisMean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.lintegral_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.lintegral_norm_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.lintegral_real_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.lintegral_seedFun' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.lintegral_strip_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.lintegral_tiltedLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.localPoint_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.localVector_continuousAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.localVector_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.localVector_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.local_projection_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.logLength_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.logLength_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.logLength_moments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.logLength_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.logLength_scaled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.logLength_taylor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.logSymbol_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.logSymbol_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.logSymbol_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.log_moment_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.log_moment_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.log_subst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.logit_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.logit_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.lossRate_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.mask_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.massFactor_charFun' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.massFactor_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.massFactor_strict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.massFactor_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.massFree_apply_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.massFree_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.massFree_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.massFree_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.mass_detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.mass_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.maximal_singular_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.maximal_vanishing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.meanLog_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.mean_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.mean_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.mean_kernel_rep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.mean_length_lt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.mean_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.mean_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.mean_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.measurable_affineIter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.measurable_axisMean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.measurable_axisProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.measurable_branchValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.measurable_cell_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.measurable_continuedCell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.measurable_cutTest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.measurable_endpointTest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.measurable_gapLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.measurable_leaf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.measurable_leaf_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.measurable_nodeBox' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.measurable_pairDepth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.measurable_pairStep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.measurable_phaseBox' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.measurable_pullTest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.measurable_rawEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.measurable_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.measurable_seedFun' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.measurable_squareBranch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.measurable_steps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.measurable_treeKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.measurable_verticalSq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.measurable_volume_leaf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.memLp_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.memLp_seedFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.middle_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.mirrorLaw_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.mirrorLaw_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.mirror_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.mirror_brackets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.mirror_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.mirror_mix_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.mirror_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.mirror_radius_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.mirror_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.mixLaw_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.mixMin_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.mixedOne_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.mixedOne_definite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.mixedOne_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.mixed_atom_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.mixed_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.moment_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.moment_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.moment_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.moment_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.moment_power_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.moments_by_translation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.multiplier_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.narrow_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.negligible_geometric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.nodeBox_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.nonzero_central_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.norm_difference_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.norm_gapSeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.norm_of_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.norm_oneVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.norm_scaled_power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.norm_square_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.normalized_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.one_le_growthFactor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.one_le_sqrt_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.one_lt_growthFactor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.opposite_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.opposite_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.optimal_mixture_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.orbit_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.orbit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.orbit_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.orbit_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.orbit_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.pairDepth_dirac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.pairDepth_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.pairDepth_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.pairMoment_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.pairOverlap_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.pairOverlap_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.pairStep_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.pairStep_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.pair_error_of_axis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.pair_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.paired_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.parity_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.pathNode_injective' depends on axioms: [propext, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.path_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.phaseChange_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.phaseChange_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.phaseChange_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.phaseChange_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.phaseChange_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.phaseLoss_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.phaseMean_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.phaseMean_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.phaseMean_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.phaseProduct_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.phaseProduct_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.phaseScale_limitCoeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.phaseScale_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.phase_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.phase_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.phase_test_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.plain_growth_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.poisson_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.poisson_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.polynomial_minimum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.polynomial_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.positive_equality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.positive_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.pow_rpow_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.power_domination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.power_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.power_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.prepend_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.price_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.prob_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.prod_bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.product_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.profileAmplitude_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.profileAverage_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.profileAverage_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.profileIntegral_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.profileMoment_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.profile_embedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.profile_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.profile_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.profile_integral_box' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.profile_laplace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.profile_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.profile_minimum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.profile_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.profile_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.profile_polynomial_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.profile_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.profile_product_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.profile_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.profile_response' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.profile_summation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.profile_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.projectedPair_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.projectedPair_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.projectionWeight_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.projectionWeight_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.projection_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.projection_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.projection_normal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.pullTest_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.pullTest_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.pullTest_smoothing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_independence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_legendre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_saturation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.pure_atom_variance_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.quotient_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.radius_domination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.radius_le_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.range_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.rankOne_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.rankOne_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.rate_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.rawEnergy_dirac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.rawEnergy_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.real_mean_le_sqrt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.relative_estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.represent_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.represent_tests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.represented_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.represents_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.represents_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.represents_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.resample_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.resample_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.rescale_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.residual_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.resolvent_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.response_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.response_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.restricted_resolvent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.rod_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.rod_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.rod_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.root_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.root_pair_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.root_power_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.row_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.row_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.scale_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.scale_remainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.scale_vector_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.scaledPair_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.scaledRoot_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.scaledRoot_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.scaledRoot_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.scaled_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.scaled_cosine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.scaled_in_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.scaled_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.scaled_of_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.scaled_sine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.scatter_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.scatter_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.scatter_moments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.scatter_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.section_average' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.seed_frequency_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.seed_frequency_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.seed_frequency_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.seed_frequency_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.seed_mass_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.seed_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.seed_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.seed_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.seed_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.selected_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.shiftComb_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.shift_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.shift_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.shift_is_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.shift_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.shift_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.shift_pair_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.shift_range_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.shift_verticalSq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.shifted_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.shifted_pair_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.shifted_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.shifted_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.sideLength_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.sideLength_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.side_controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.side_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.single_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.singularRadius_dirac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.singular_atom_mix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.singular_invertible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.singular_mirror_mix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.small_corner_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.small_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.smooth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.smooth_logLength' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.solution_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.solve_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.spatialMass_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.spatialMass_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.spatialMass_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.spatialMass_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.spectral_comparisons' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.spectral_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.spectral_radius_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.spectral_radius_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.split_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.split_on_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.sqrt_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.sqrt_add_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.sqrt_pow_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.square_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.square_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.square_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.standard_moment_deriv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.stationaryLaw_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.stationary_density_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.stationary_eigenvector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.stationary_endpoint_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.stationary_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.stationary_lipschitz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.stationary_represent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.stationary_smoothing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.stationary_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.stationary_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.stepVec_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.stepVec_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.strict_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.strict_frequency_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.stripFourier_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.stripFourier_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.stripFourier_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.stripFourier_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.stripOp_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.stripOp_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.stripStep_gapLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.stripValue_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.stripValue_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.stripValue_lintegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.stripValue_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.strip_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.strip_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.strip_conj_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.strip_conj_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.strip_cut_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.strip_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.strip_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.strip_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.strip_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.strip_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.strip_plancherel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.strip_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.strip_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.stronglyMeasurable_cell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.stronglyMeasurable_from_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.sum_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.super_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.super_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_collapse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_scattering' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.supercritical_variance_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.symbolRoot_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.symbolRoot_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.symbol_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.symbol_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.symbol_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.symbol_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.symbol_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.symbol_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.symbol_scaled_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.testClass_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.testClass_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.testSpace_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.testSpace_memLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.test_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.test_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.tiltedLaw_dirac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_expectation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.tilted_law_setup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.torus_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.torus_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.transferOp_half_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.transferOp_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.transferOp_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.transfer_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.transfer_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.transfer_decompose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.transfer_domination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.transfer_fredholm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.transfer_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.transfer_massFree_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.transfer_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.transfer_operator_setup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.transfer_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.transfer_variation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.transform_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.transform_translate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.transverse_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.transverse_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.transverse_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.transverse_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.transverse_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.transverse_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.treeKernel_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.treeKernel_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.treeKernel_memLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.treeKernel_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.tree_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.tree_row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.triangle_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.unitGap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.unitOne_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.unit_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.unit_sub_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.unscale_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.vMoment_dirac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.vMoment_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.validTree_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.valid_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.valid_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.varLog_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.varLog_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.variance_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.vector_equations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.vector_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.vertical_average' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.vertical_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.vertical_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.volume_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.wave_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.wave_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.wave_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.wave_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.wave_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.wave_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.wave_orthogonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.wave_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.wave_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.wave_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.weak_compact_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.weak_subsequence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.weightStep_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.weightStep_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.weighted_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.weighted_scatter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.weighted_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.weighted_square_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.weights_one_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.weights_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.white_noise_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.white_noise_variance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.woldSum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.woldSum_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.woldSum_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.woldSum_wandering' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.wold_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.wold_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.wold_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.wold_inner_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.wold_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.wold_parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.wold_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralPhaseTransitionGeneralizedHermiteLaw.zero_of_lipschitz_tests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
